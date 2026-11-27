@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ночная комната у дождливого леса — для Даши 🌧️🕯️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Тёплые рукописные и мягкие читаемые шрифты с кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            nightWall: '#0b120e',
+            nightDeep: '#070d0a',
+            nightCard: '#131f18',
+            warmWood: '#3a2b1e',
+            woodDark: '#1a1612',
+            forestDeep: '#12261a',
+            forestMid: '#264d36',
+            forestSoft: '#497d5d',
+            fairyGold: '#f6c667',
+            fairyAmber: '#ffd98e',
+            creamText: '#ece7dc',
+            sageMuted: '#a8b8ae',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0b120e;
+      color: #ece7dc;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      /* Глубокая ночная комната с тёплым янтарным светом гирлянд сверху и тёмным деревянным полом снизу */
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(246, 198, 103, 0.22) 0%, rgba(11, 18, 14, 0) 46%),
+        radial-gradient(circle at 15% 32%, rgba(38, 77, 54, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 68%, rgba(246, 198, 103, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #0b120e 0%, #0f1813 76%, #181410 93%, #1a1612 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Тёмный деревянный пол внизу комнаты */
+    .wooden-floor-bar {
+      background: repeating-linear-gradient(
+        90deg,
+        #231a13 0px,
+        #231a13 58px,
+        #17110c 59px,
+        #1f1710 60px,
+        #1f1710 118px,
+        #140e0a 119px
+      );
+      border-top: 2px solid #3a2b1e;
+      box-shadow: inset 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Полупрозрачные ночные карточки с эффектом матового стекла и янтарным отблеском */
+    .room-card {
+      background: rgba(19, 31, 24, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(246, 198, 103, 0.16);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65),
+                  inset 0 1px 0 rgba(255, 217, 142, 0.08);
+    }
+
+    /* Тёмная деревянная полка / планка */
+    .wood-shelf {
+      background: linear-gradient(180deg, #3a2b1e 0%, #241a12 100%);
+      border-bottom: 3px solid #140e0a;
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Особая лесная ночная карточка для таймера и финала */
+    .forest-card {
+      background: linear-gradient(155deg, rgba(16, 33, 23, 0.94) 0%, rgba(24, 48, 34, 0.92) 55%, rgba(12, 25, 17, 0.96) 100%);
+      color: #ece7dc;
+      border: 1px solid rgba(246, 198, 103, 0.34);
+      box-shadow: 0 16px 38px -8px rgba(0, 0, 0, 0.75),
+                  0 0 28px -10px rgba(246, 198, 103, 0.22),
+                  inset 0 1px 0 rgba(255, 217, 142, 0.16);
+    }
+
+    /* Яркое уютное мерцание огоньков гирлянды в ночной полутьме */
+    @keyframes fairyTwinkle {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px rgba(246, 198, 103, 0.95));
+      }
+      50% {
+        opacity: 0.48;
+        transform: scale(0.84);
+        filter: drop-shadow(0 0 3px rgba(246, 198, 103, 0.35));
+      }
+    }
+
+    .bulb-1 { animation: fairyTwinkle 2.4s infinite ease-in-out; }
+    .bulb-2 { animation: fairyTwinkle 3.1s infinite ease-in-out 0.7s; }
+    .bulb-3 { animation: fairyTwinkle 2.7s infinite ease-in-out 1.4s; }
+
+    /* Лёгкое покачивание свисающего плюща и лиан */
+    @keyframes vineSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .vine-sway-left {
+      transform-origin: top center;
+      animation: vineSway 5.5s infinite ease-in-out;
+    }
+
+    .vine-sway-right {
+      transform-origin: top center;
+      animation: vineSway 6.2s infinite ease-in-out reverse;
+    }
+
+    /* Движение густого ночного тумана за панорамным окном */
+    @keyframes mistDrift {
+      0%, 100% { transform: translateX(-18px); opacity: 0.32; }
+      50% { transform: translateX(18px); opacity: 0.52; }
+    }
+
+    .window-mist {
+      animation: mistDrift 10s infinite ease-in-out;
+    }
+
+    /* Анимация косого ночного дождя внутри панорамного окна */
+    @keyframes windowRainFall {
+      0% {
+        transform: translate(14px, -24px);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate(-22px, 165px);
+        opacity: 0;
+      }
+    }
+
+    .rain-streak {
+      animation: windowRainFall linear infinite;
+    }
+
+    /* Стекающие капельки конденсата на стекле окна */
+    @keyframes glassDrip {
+      0% {
+        transform: translateY(0px) scaleY(1);
+        opacity: 0.2;
+      }
+      30% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(42px) scaleY(1.25);
+        opacity: 0;
+      }
+    }
+
+    .glass-drop {
+      animation: glassDrip 5.5s infinite ease-in;
+    }
+
+    /* Живые анимированные стикеры: дыхание и покачивание */
+    @keyframes stickerIdle {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-4px) rotate(1.8deg); }
+    }
+
+    .sticker-idle {
+      animation: stickerIdle 3.4s infinite ease-in-out;
+    }
+    .sticker-idle-delay {
+      animation: stickerIdle 3.8s infinite ease-in-out 0.9s;
+    }
+
+    /* Анимация прыжка стикера при нажатии */
+    @keyframes stickerHop {
+      0% { transform: scale(1) translateY(0); }
+      30% { transform: scale(1.18, 0.88) translateY(3px); }
+      60% { transform: scale(0.94, 1.12) translateY(-12px); }
+      85% { transform: scale(1.04, 0.97) translateY(0); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .sticker-hop {
+      animation: stickerHop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Смена ласкового имени */
+    .name-transition {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .name-hidden {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.96);
+    }
+
+    /* Появление карточки пожелания */
+    @keyframes wishReveal {
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .wish-card-anim {
+      animation: wishReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Всплывающие листочки, огоньки и сердечки */
+    @keyframes floatLeaf {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot));
+      }
+    }
+
+    .floating-bit {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      animation: floatLeaf 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Плавное появление блоков при скролле */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal-block.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fairyGold/30 selection:text-fairyAmber">
+
+  <!-- ЛЁГКИЙ ФОНОВЫЙ СЛОЙ ДОЖДЕВЫХ ИСКОР И КАПЕЛЬ НА ЭКРАНЕ (CANVAS) -->
+  <canvas id="nightRainCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45"></canvas>
+
+  <!-- ВЕРХНИЙ КАРНИЗ С ТЁПЛОЙ ГИРЛЯНДОЙ И СВИСАЮЩИМ НОЧНЫМ ПЛЮЩОМ -->
+  <header class="relative z-10 w-full overflow-hidden pointer-events-none select-none">
+    <!-- Нить тёплой гирлянды по потолку -->
+    <svg class="w-full h-16 block" viewBox="0 0 420 64" preserveAspectRatio="none">
+      <!-- Провод гирлянды -->
+      <path d="M-5,8 Q105,36 210,12 Q315,36 425,8" fill="none" stroke="#4a3828" stroke-width="1.6" opacity="0.85" />
+      <!-- Тёплые лампочки, ярко светящие в полутьме -->
+      <g class="bulb-1">
+        <circle cx="42" cy="19" r="12" fill="#f6c667" opacity="0.25" />
+        <circle cx="42" cy="19" r="4.4" fill="#ffd98e" />
+      </g>
+      <g class="bulb-2">
+        <circle cx="105" cy="24" r="14" fill="#f6c667" opacity="0.32" />
+        <circle cx="105" cy="24" r="4.8" fill="#fff0be" />
+      </g>
+      <g class="bulb-3">
+        <circle cx="168" cy="17" r="12" fill="#f6c667" opacity="0.25" />
+        <circle cx="168" cy="17" r="4.4" fill="#ffd98e" />
+      </g>
+      <g class="bulb-1">
+        <circle cx="248" cy="17" r="12" fill="#f6c667" opacity="0.25" />
+        <circle cx="248" cy="17" r="4.4" fill="#ffd98e" />
+      </g>
+      <g class="bulb-2">
+        <circle cx="315" cy="24" r="14" fill="#f6c667" opacity="0.32" />
+        <circle cx="315" cy="24" r="4.8" fill="#fff0be" />
+      </g>
+      <g class="bulb-3">
+        <circle cx="378" cy="19" r="12" fill="#f6c667" opacity="0.25" />
+        <circle cx="378" cy="19" r="4.4" fill="#ffd98e" />
+      </g>
+    </svg>
+
+    <!-- Свисающая лиана плюща слева -->
+    <svg class="vine-sway-left absolute top-0 left-1 w-16 h-36 opacity-90" viewBox="0 0 64 140">
+      <path d="M18,0 Q26,45 14,88 Q8,112 20,132" fill="none" stroke="#1e3d2b" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M19,20 C6,18 4,30 17,32 Z" fill="#285239" />
+      <path d="M21,36 C35,32 37,45 22,47 Z" fill="#183323" />
+      <path d="M17,56 C4,54 3,67 16,68 Z" fill="#326346" />
+      <path d="M16,74 C30,71 31,84 16,85 Z" fill="#1e3d2b" />
+      <path d="M13,94 C2,94 2,106 14,106 Z" fill="#285239" />
+      <path d="M17,112 C28,111 28,123 17,123 Z" fill="#183323" />
+    </svg>
+
+    <!-- Свисающая лиана плюща справа -->
+    <svg class="vine-sway-right absolute top-0 right-1 w-16 h-36 opacity-90" viewBox="0 0 64 140">
+      <path d="M46,0 Q38,48 50,92 Q54,114 42,130" fill="none" stroke="#1e3d2b" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M45,22 C58,20 59,32 46,34 Z" fill="#285239" />
+      <path d="M43,40 C29,36 28,49 42,50 Z" fill="#183323" />
+      <path d="M46,60 C59,58 60,71 47,72 Z" fill="#326346" />
+      <path d="M48,78 C34,75 33,88 48,89 Z" fill="#1e3d2b" />
+      <path d="M50,98 C60,97 60,109 49,109 Z" fill="#285239" />
+    </svg>
+  </header>
+
+  <!-- ОСНОВНОЙ МОБИЛЬНЫЙ КОНТЕЙНЕР КОМНАТЫ -->
+  <main class="relative z-10 max-w-[480px] mx-auto px-4 pb-16 space-y-8 -mt-4">
+
+    <!-- 1. ПРИВЕТСТВИЕ И ИНТЕРАКТИВНОЕ ИМЯ -->
+    <section class="reveal-block in-view text-center space-y-2 pt-1">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-nightCard/90 border border-fairyGold/25 text-xs font-semibold text-fairyAmber shadow-sm">
+        <span>🌧️</span>
+        <span>Маленький уютный уголок для</span>
+        <span>🕯️</span>
+      </div>
+
+      <div>
+        <button id="nameTapBtn" type="button" class="group w-full py-1 focus:outline-none">
+          <h1 id="darlingName"
+            class="name-transition font-hand text-5xl sm:text-6xl font-bold text-fairyGold leading-tight drop-shadow-[0_2px_12px_rgba(246,198,103,0.3)]">
+            Дашенька 🌿
+          </h1>
+          <span class="text-[11px] text-sageMuted/85 group-active:text-fairyAmber transition-colors">
+            нажми на имя, солнышко ☀️
+          </span>
+        </button>
+        <p class="text-xs sm:text-[13px] text-sageMuted leading-relaxed max-w-sm mx-auto pt-1">
+          За окном шум дождя, ночной туман и тёмный лес, а внутри — свет гирлянд, мягкий плед и всё моё тепло для тебя
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. ИЛЛЮСТРАЦИЯ НОЧНОЙ КОМНАТЫ: ПАНОРАМНОЕ ОКНО В ДОЖДЛИВЫЙ ТУМАННЫЙ ЛЕС, КАПЛИ НА СТЕКЛЕ, СТОЛ С НОУТБУКОМ И ТЁМНО-ЗЕЛЁНАЯ КРОВАТЬ -->
+    <section class="reveal-block in-view">
+      <div class="rounded-3xl overflow-hidden border border-fairyGold/30 shadow-[0_18px_42px_-10px_rgba(0,0,0,0.85)] bg-nightDeep">
+        <svg class="w-full h-auto block" viewBox="0 0 400 255" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Глубокое ночное небо и туман за окном -->
+            <linearGradient id="nightMistSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#070d0a" />
+              <stop offset="50%" stop-color="#0e1a14" />
+              <stop offset="100%" stop-color="#172920" />
+            </linearGradient>
+            <!-- Тёплое янтарное свечение гирлянды внутри комнаты -->
+            <radialGradient id="lampGlow" cx="50%" cy="15%" r="65%">
+              <stop offset="0%" stop-color="#f6c667" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#0b120e" stop-opacity="0" />
+            </radialGradient>
+            <!-- Свечение экрана ноутбука в полутьме -->
+            <radialGradient id="laptopScreenGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#ffd98e" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#ffd98e" stop-opacity="0" />
+            </radialGradient>
+            <!-- Тёмное уютное дерево мебели и пола -->
+            <linearGradient id="darkWoodGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#473424" />
+              <stop offset="100%" stop-color="#291d14" />
+            </linearGradient>
+            <!-- Обрезка дождя строго внутри панорамного окна -->
+            <clipPath id="windowGlassClip">
+              <rect x="68" y="18" width="260" height="154" rx="6" />
+            </clipPath>
+          </defs>
+
+          <!-- Приглушённая тёмная ночная стена комнаты -->
+          <rect x="0" y="0" width="400" height="255" fill="#0e1712" />
+          <rect x="0" y="0" width="400" height="255" fill="url(#lampGlow)" />
+
+          <!-- Плакат на стене слева от окна -->
+          <g transform="translate(14, 34)">
+            <rect x="0" y="0" width="42" height="54" rx="4" fill="#15221b" stroke="#473424" stroke-width="2" />
+            <circle cx="21" cy="20" r="8" fill="#f6c667" opacity="0.65" />
+            <path d="M12,42 Q21,28 30,42" fill="none" stroke="#497d5d" stroke-width="2" stroke-linecap="round" />
+            <path d="M21,42 L21,24" stroke="#497d5d" stroke-width="1.8" />
+          </g>
+
+          <!-- Навесная тёмно-деревянная полка справа от окна -->
+          <g transform="translate(338, 48)">
+            <rect x="0" y="26" width="52" height="6" rx="2" fill="#3a2b1e" />
+            <!-- Горшочек с растением на полке -->
+            <polygon points="12,14 26,14 24,26 14,26" fill="#6e4433" />
+            <path d="M19,14 C12,6 8,10 15,14 Z" fill="#264d36" />
+            <path d="M19,14 C26,5 31,10 23,14 Z" fill="#386b4c" />
+            <path d="M19,14 C18,3 22,3 20,14 Z" fill="#1c3b29" />
+            <!-- Стопка книг -->
+            <rect x="31" y="21" width="16" height="5" rx="1" fill="#1e3d2b" />
+            <rect x="32" y="16" width="14" height="5" rx="1" fill="#9c6f2e" />
+          </g>
+
+          <!-- БОЛЬШОЕ ПАНОРАМНОЕ ОКНО (НОЧЬ, ТУМАННЫЙ ЛЕС И ДОЖДЬ ЗА СТЕКЛОМ) -->
+          <g clip-path="url(#windowGlassClip)">
+            <g transform="translate(68, 18)">
+              <!-- Ночное небо и туман за стеклом -->
+              <rect x="0" y="0" width="260" height="154" fill="url(#nightMistSky)" />
+
+              <!-- Бледная луна в ночной дымке -->
+              <circle cx="214" cy="34" r="14" fill="#dce8e0" opacity="0.14" />
+              <circle cx="214" cy="34" r="9" fill="#eef5f0" opacity="0.22" />
+
+              <!-- Дальний слой ночных елей в густом тумане -->
+              <g fill="#192e22" opacity="0.8">
+                <polygon points="25,145 45,55 65,145" />
+                <polygon points="55,145 78,42 101,145" />
+                <polygon points="95,145 115,60 135,145" />
+                <polygon points="130,145 155,38 180,145" />
+                <polygon points="172,145 195,52 218,145" />
+                <polygon points="208,145 232,45 256,145" />
+              </g>
+
+              <!-- Полоса густого ночного тумана -->
+              <ellipse class="window-mist" cx="130" cy="108" rx="135" ry="24" fill="#9bb5a6" opacity="0.25" />
+
+              <!-- Ближний тёмный силуэт хвойного леса -->
+              <g fill="#0c1a12">
+                <polygon points="5,152 28,74 51,152" />
+                <polygon points="42,152 68,64 94,152" />
+                <polygon points="88,152 110,82 132,152" />
+                <polygon points="124,152 152,60 180,152" />
+                <polygon points="170,152 196,76 222,152" />
+                <polygon points="212,152 238,68 260,152" />
+              </g>
+
+              <!-- Нижний туман у земли -->
+              <rect x="0" y="126" width="260" height="28" fill="#8fa899" opacity="0.22" />
+
+              <!-- Анимированные струи косого дождя за окном -->
+              <g stroke="#b8d4c8" stroke-width="1" stroke-linecap="round">
+                <line class="rain-streak" style="animation-duration: 0.85s; animation-delay: 0.1s;" x1="30" y1="0" x2="24" y2="18" />
+                <line class="rain-streak" style="animation-duration: 0.72s; animation-delay: 0.4s;" x1="65" y1="0" x2="59" y2="16" />
+                <line class="rain-streak" style="animation-duration: 0.9s; animation-delay: 0.2s;" x1="102" y1="0" x2="96" y2="20" />
+                <line class="rain-streak" style="animation-duration: 0.78s; animation-delay: 0.6s;" x1="140" y1="0" x2="134" y2="16" />
+                <line class="rain-streak" style="animation-duration: 0.88s; animation-delay: 0.3s;" x1="178" y1="0" x2="172" y2="18" />
+                <line class="rain-streak" style="animation-duration: 0.75s; animation-delay: 0.5s;" x1="215" y1="0" x2="209" y2="15" />
+                <line class="rain-streak" style="animation-duration: 0.82s; animation-delay: 0.15s;" x1="245" y1="0" x2="239" y2="18" />
+                <line class="rain-streak" style="animation-duration: 0.92s; animation-delay: 0.7s;" x1="48" y1="0" x2="42" y2="17" />
+                <line class="rain-streak" style="animation-duration: 0.8s; animation-delay: 0.35s;" x1="120" y1="0" x2="114" y2="19" />
+                <line class="rain-streak" style="animation-duration: 0.76s; animation-delay: 0.55s;" x1="196" y1="0" x2="190" y2="16" />
+              </g>
+
+              <!-- Стекающие капельки дождя на самом стекле -->
+              <g fill="#d5ebe0" opacity="0.6">
+                <circle class="glass-drop" style="animation-delay: 0.4s;" cx="42" cy="36" r="1.4" />
+                <circle class="glass-drop" style="animation-delay: 2.1s;" cx="118" cy="52" r="1.3" />
+                <circle class="glass-drop" style="animation-delay: 1.2s;" cx="195" cy="40" r="1.5" />
+                <circle class="glass-drop" style="animation-delay: 3.4s;" cx="232" cy="68" r="1.2" />
+              </g>
+
+              <!-- Тёплый отблеск гирлянды на оконном стекле -->
+              <circle cx="96" cy="22" r="24" fill="#f6c667" opacity="0.14" />
+              <circle cx="198" cy="22" r="24" fill="#f6c667" opacity="0.14" />
+            </g>
+          </g>
+
+          <!-- Рамы панорамного окна -->
+          <g transform="translate(68, 18)">
+            <rect x="0" y="0" width="260" height="154" rx="6" fill="none" stroke="#26332c" stroke-width="6" />
+            <line x1="87" y1="0" x2="87" y2="154" stroke="#26332c" stroke-width="4.5" />
+            <line x1="174" y1="0" x2="174" y2="154" stroke="#26332c" stroke-width="4.5" />
+            <rect x="-2" y="-2" width="264" height="158" rx="7" fill="none" stroke="#473424" stroke-width="3" />
+          </g>
+
+          <!-- Приглушённые ночные шторы по бокам окна и гирлянда на карнизе -->
+          <path d="M58,14 L78,14 L72,175 L54,175 Z" fill="#18261e" stroke="#25382d" stroke-width="1" />
+          <path d="M318,14 L338,14 L342,175 L324,175 Z" fill="#18261e" stroke="#25382d" stroke-width="1" />
+          <line x1="52" y1="13" x2="344" y2="13" stroke="#3a2b1e" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Огоньки гирлянды на окне (ярко горят в ночи) -->
+          <g class="bulb-1">
+            <circle cx="96" cy="22" r="10" fill="#f6c667" opacity="0.32" />
+            <circle cx="96" cy="22" r="4.5" fill="#ffd98e" />
+          </g>
+          <g class="bulb-2">
+            <circle cx="145" cy="28" r="10" fill="#f6c667" opacity="0.32" />
+            <circle cx="145" cy="28" r="4.5" fill="#ffd98e" />
+          </g>
+          <g class="bulb-3">
+            <circle cx="198" cy="22" r="10" fill="#f6c667" opacity="0.32" />
+            <circle cx="198" cy="22" r="4.5" fill="#ffd98e" />
+          </g>
+          <g class="bulb-1">
+            <circle cx="250" cy="28" r="10" fill="#f6c667" opacity="0.32" />
+            <circle cx="250" cy="28" r="4.5" fill="#ffd98e" />
+          </g>
+          <g class="bulb-2">
+            <circle cx="300" cy="22" r="10" fill="#f6c667" opacity="0.32" />
+            <circle cx="300" cy="22" r="4.5" fill="#ffd98e" />
+          </g>
+
+          <!-- Тёмно-деревянный подоконник -->
+          <rect x="56" y="172" width="284" height="8" rx="3" fill="#3a2b1e" stroke="#241a12" stroke-width="1.2" />
+
+          <!-- КРОВАТЬ У ОКНА (СЛЕВА) С ТЁМНО-ЗЕЛЁНЫМ ПОСТЕЛЬНЫМ БЕЛЬЁМ И ИГРУШКАМИ -->
+          <g transform="translate(12, 152)">
+            <rect x="0" y="14" width="10" height="76" rx="3" fill="#291d14" />
+            <rect x="8" y="38" width="154" height="32" rx="8" fill="#26332c" />
+            <!-- Тёмно-зелёный плед -->
+            <path d="M46,36 L154,36 Q164,36 164,46 L164,72 L46,72 Z" fill="#13291c" />
+            <path d="M46,36 L68,36 L68,72 L46,72 Z" fill="#1d3d2a" />
+            <!-- Мягкая подушка -->
+            <rect x="12" y="28" width="36" height="16" rx="7" fill="#334239" stroke="#485c50" stroke-width="1.2" />
+            <!-- Плюшевый мишка на кровати -->
+            <circle cx="58" cy="28" r="8" fill="#7c5636" />
+            <circle cx="52" cy="21" r="3" fill="#7c5636" />
+            <circle cx="64" cy="21" r="3" fill="#7c5636" />
+            <circle cx="55.5" cy="27" r="1.1" fill="#0b120e" />
+            <circle cx="60.5" cy="27" r="1.1" fill="#0b120e" />
+            <!-- Каркас кровати -->
+            <rect x="6" y="68" width="160" height="14" rx="3" fill="url(#darkWoodGrad)" />
+            <rect x="154" y="56" width="10" height="34" rx="3" fill="#291d14" />
+          </g>
+
+          <!-- ДЕРЕВЯННЫЙ РАБОЧИЙ СТОЛ С СВЕТЯЩИМСЯ НОУТБУКОМ И РАСТЕНИЯМИ (СПРАВА У ОКНА) -->
+          <g transform="translate(216, 146)">
+            <!-- Растение с крупными листьями в горшке на столе -->
+            <g transform="translate(106, 2)">
+              <polygon points="8,24 24,24 21,38 11,38" fill="#6e4433" />
+              <ellipse cx="10" cy="16" rx="7" ry="11" transform="rotate(-25 10 16)" fill="#1d3d2a" />
+              <ellipse cx="22" cy="15" rx="7" ry="11" transform="rotate(25 22 15)" fill="#2d593e" />
+              <ellipse cx="16" cy="11" rx="6" ry="11" fill="#244a33" />
+            </g>
+
+            <!-- Мягкое свечение от экрана ноутбука -->
+            <circle cx="61" cy="25" r="32" fill="url(#laptopScreenGlow)" />
+
+            <!-- Открытый ноутбук на столе -->
+            <g transform="translate(34, 14)">
+              <rect x="4" y="0" width="46" height="26" rx="3" fill="#1a211e" />
+              <rect x="7" y="3" width="40" height="20" rx="1.5" fill="#233b2e" />
+              <!-- Тёплое золотое сердечко на экране ноутбука -->
+              <path d="M27,16 C27,16 21,12 21,9 C21,7.3 22.4,6 24,6 C25.2,6 26.3,6.7 27,7.7 C27.7,6.7 28.8,6 30,6 C31.6,6 33,7.3 33,9 C33,12 27,16 27,16 Z" fill="#f6c667" />
+              <rect x="0" y="26" width="54" height="3.5" rx="1.5" fill="#46524c" />
+            </g>
+
+            <!-- Тёплая кружка -->
+            <rect x="14" y="31" width="10" height="9" rx="2" fill="#c79544" />
+
+            <!-- Столешница и ножки -->
+            <rect x="0" y="40" width="152" height="8" rx="3" fill="url(#darkWoodGrad)" />
+            <rect x="10" y="48" width="8" height="48" fill="#291d14" />
+            <rect x="134" y="48" width="8" height="48" fill="#291d14" />
+          </g>
+
+          <!-- Тёмный деревянный пол внизу иллюстрации -->
+          <rect x="0" y="240" width="400" height="15" fill="#231a13" />
+          <line x1="0" y1="240" x2="400" y2="240" stroke="#3a2b1e" stroke-width="2" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. ЖИВЫЕ ИНТЕРАКТИВНЫЕ СТИКЕРЫ НОЧНОЙ КОМНАТЫ -->
+    <section class="reveal-block space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="font-hand text-2xl font-bold text-fairyGold">Живые стикеры ночной комнаты ✨</h2>
+        <span class="text-[11px] text-sageMuted">нажми на любого 👆</span>
+      </div>
+
+      <!-- 4 живых стикера -->
+      <div class="grid grid-cols-4 gap-2.5">
+        <!-- Стикер 1: Котёнок у ночного дождливого окна -->
+        <button type="button" data-sticker="cat"
+          class="live-sticker sticker-idle room-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+          <svg class="w-12 h-12" viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="22" fill="#1c2e24" />
+            <!-- Ушки -->
+            <polygon points="16,24 20,10 29,20" fill="#dcd4c6" />
+            <polygon points="48,24 44,10 35,20" fill="#dcd4c6" />
+            <polygon points="19,22 21,13 27,20" fill="#d99694" />
+            <polygon points="45,22 43,13 37,20" fill="#d99694" />
+            <!-- Голова -->
+            <ellipse cx="32" cy="33" rx="17" ry="14" fill="#f3ede2" stroke="#8a7f6d" stroke-width="1.3" />
+            <!-- Глазки-дуги -->
+            <path d="M22,31 Q25,27 28,31" fill="none" stroke="#18241d" stroke-width="2" stroke-linecap="round" />
+            <path d="M36,31 Q39,27 42,31" fill="none" stroke="#18241d" stroke-width="2" stroke-linecap="round" />
+            <!-- Носик и ротик -->
+            <circle cx="32" cy="35" r="2" fill="#d98888" />
+            <path d="M29,38 Q32,41 35,38" fill="none" stroke="#18241d" stroke-width="1.6" stroke-linecap="round" />
+            <!-- Румянец -->
+            <ellipse cx="21" cy="35" rx="3" ry="1.8" fill="#e89b96" opacity="0.65" />
+            <ellipse cx="43" cy="35" rx="3" ry="1.8" fill="#e89b96" opacity="0.65" />
+          </svg>
+          <span class="text-[11px] font-semibold text-creamText">Мурзик</span>
+        </button>
+
+        <!-- Стикер 2: Плюшевый мишка под тёмно-зелёным пледом -->
+        <button type="button" data-sticker="bear"
+          class="live-sticker sticker-idle-delay room-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+          <svg class="w-12 h-12" viewBox="0 0 64 64">
+            <circle cx="19" cy="18" r="6.5" fill="#9c6f44" />
+            <circle cx="45" cy="18" r="6.5" fill="#9c6f44" />
+            <circle cx="19" cy="18" r="3.5" fill="#c79b70" />
+            <circle cx="45" cy="18" r="3.5" fill="#c79b70" />
+            <circle cx="32" cy="30" r="16" fill="#ad7d50" />
+            <ellipse cx="32" cy="34" rx="7" ry="5.5" fill="#e8d5b5" />
+            <circle cx="26" cy="27" r="2" fill="#18241d" />
+            <circle cx="38" cy="27" r="2" fill="#18241d" />
+            <circle cx="32" cy="32" r="2.2" fill="#472d18" />
+            <!-- Тёмно-зелёный плед и золотое сердечко -->
+            <path d="M14,44 Q32,38 50,44 L48,58 L16,58 Z" fill="#1d422c" />
+            <path d="M32,54 C32,54 24,48.5 24,44 C24,41.6 25.9,40 28,40 C29.7,40 31.1,41 32,42.3 C32.9,41 34.3,40 36,40 C38.1,40 40,41.6 40,44 C40,48.5 32,54 32,54 Z" fill="#f6c667" />
+          </svg>
+          <span class="text-[11px] font-semibold text-creamText">Мишутка</span>
+        </button>
+
+        <!-- Стикер 3: Зелёный росток в керамическом горшочке -->
+        <button type="button" data-sticker="plant"
+          class="live-sticker sticker-idle room-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+          <svg class="w-12 h-12" viewBox="0 0 64 64">
+            <!-- Листочки -->
+            <path d="M32,34 C18,28 14,16 26,14 C32,13 33,24 32,34 Z" fill="#497d5d" />
+            <path d="M32,34 C46,28 50,16 38,14 C32,13 31,24 32,34 Z" fill="#2d593e" />
+            <path d="M32,32 C28,18 36,18 32,32 Z" fill="#639e79" />
+            <!-- Керамический горшочек -->
+            <rect x="19" y="34" width="26" height="5" rx="2.5" fill="#b87654" />
+            <polygon points="21,39 43,39 40,54 24,54" fill="#9c5e3f" />
+            <!-- Милая мордочка на горшочке -->
+            <circle cx="28" cy="45" r="1.4" fill="#18241d" />
+            <circle cx="36" cy="45" r="1.4" fill="#18241d" />
+            <path d="M30,48 Q32,50 34,48" fill="none" stroke="#18241d" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <span class="text-[11px] font-semibold text-creamText">Росточек</span>
+        </button>
+
+        <!-- Стикер 4: Тёплый ночник-солнышко -->
+        <button type="button" data-sticker="sun"
+          class="live-sticker sticker-idle-delay room-card rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform">
+          <svg class="w-12 h-12" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="22" fill="#f6c667" opacity="0.16" />
+            <!-- Лучики -->
+            <g stroke="#f6c667" stroke-width="3" stroke-linecap="round">
+              <line x1="32" y1="8" x2="32" y2="14" />
+              <line x1="32" y1="50" x2="32" y2="56" />
+              <line x1="8" y1="32" x2="14" y2="32" />
+              <line x1="50" y1="32" x2="56" y2="32" />
+              <line x1="15" y1="15" x2="19" y2="19" />
+              <line x1="45" y1="45" x2="49" y2="49" />
+              <line x1="49" y1="15" x2="45" y2="19" />
+              <line x1="19" y1="45" x2="15" y2="49" />
+            </g>
+            <circle cx="32" cy="32" r="14" fill="#f6c667" />
+            <circle cx="27" cy="30" r="1.8" fill="#472d18" />
+            <circle cx="37" cy="30" r="1.8" fill="#472d18" />
+            <path d="M28,35 Q32,39 36,35" fill="none" stroke="#472d18" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span class="text-[11px] font-semibold text-creamText">Ночник</span>
+        </button>
+      </div>
+
+      <!-- Мини-облачко с репликой стикера -->
+      <div id="stickerBubble"
+        class="room-card rounded-2xl px-4 py-2.5 text-center text-xs sm:text-sm text-fairyAmber font-medium transition-all duration-300">
+        🌧️ Нажми на любого жителя нашей ночной комнаты — он передаст тебе привет!
+      </div>
+    </section>
+
+    <!-- 4. ЖИВОЙ ТАЙМЕР НАШИХ ДАТ -->
+    <section class="reveal-block space-y-3">
+      <div class="text-center space-y-0.5">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-fairyGold">
+          Наш живой таймер ⏳
+        </h2>
+        <p class="text-xs text-sageMuted">Каждая секунда с тобой согревает даже самой тёмной ночью</p>
+      </div>
+
+      <div class="forest-card rounded-3xl p-5 space-y-4">
+        <!-- Переключатель 3 ключевых дат -->
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/40 border border-fairyGold/15">
+          <button type="button" data-date="meet"
+            class="date-tab py-2 px-1.5 rounded-xl text-xs font-medium text-sageMuted transition-all">
+            22.09.25<br><span class="text-[10px] opacity-80">Знакомство</span>
+          </button>
+          <button type="button" data-date="chat"
+            class="date-tab py-2 px-1.5 rounded-xl text-xs font-medium text-sageMuted transition-all">
+            18.02.26<br><span class="text-[10px] opacity-80">Общение</span>
+          </button>
+          <button type="button" data-date="love"
+            class="date-tab active py-2 px-1.5 rounded-xl text-xs font-bold bg-fairyGold text-nightWall shadow-md transition-all">
+            20.10.26 ❤️<br><span class="text-[10px] opacity-90">Признание</span>
+          </button>
+        </div>
+
+        <div class="text-center space-y-0.5">
+          <p id="timerHeading" class="text-sm font-semibold text-fairyAmber">
+            20.10.26 — День признания
+          </p>
+          <p id="timerNote" class="text-[11px] text-sageMuted">
+            20 октября 2026 · 14:00 — момент, когда прозвучало «эти чувства взаимны»
+          </p>
+        </div>
+
+        <!-- Цифры таймера -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="rounded-2xl bg-black/35 border border-fairyGold/30 py-3 px-1">
+            <div id="val-days" class="text-2xl sm:text-3xl font-bold text-fairyGold tabular-nums">0</div>
+            <div id="lbl-days" class="text-[11px] text-sageMuted mt-0.5">дней</div>
+          </div>
+          <div class="rounded-2xl bg-black/35 border border-white/10 py-3 px-1">
+            <div id="val-hours" class="text-2xl sm:text-3xl font-bold text-creamText tabular-nums">00</div>
+            <div id="lbl-hours" class="text-[11px] text-sageMuted mt-0.5">часов</div>
+          </div>
+          <div class="rounded-2xl bg-black/35 border border-white/10 py-3 px-1">
+            <div id="val-minutes" class="text-2xl sm:text-3xl font-bold text-creamText tabular-nums">00</div>
+            <div id="lbl-minutes" class="text-[11px] text-sageMuted mt-0.5">минут</div>
+          </div>
+          <div class="rounded-2xl bg-black/35 border border-fairyGold/30 py-3 px-1">
+            <div id="val-seconds" class="text-2xl sm:text-3xl font-bold text-fairyGold tabular-nums">00</div>
+            <div id="lbl-seconds" class="text-[11px] text-sageMuted mt-0.5">секунд</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. БАНОЧКА С ТЁПЛЫМИ ПОЖЕЛАНИЯМИ (25 УНИКАЛЬНЫХ ПОЖЕЛАНИЙ БЕЗ ПОВТОРОВ ПОДРЯД) -->
+    <section class="reveal-block space-y-3">
+      <div class="text-center space-y-0.5">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-fairyGold">
+          Баночка тёплых пожеланий 🕯️
+        </h2>
+        <p class="text-xs text-sageMuted">Нажимай на кнопку — каждый раз выпадет новое пожелание</p>
+      </div>
+
+      <div class="room-card rounded-3xl p-5 space-y-4 border-fairyGold/25 relative overflow-hidden">
+        <!-- Верхняя панель со стилизованной стеклянной баночкой и счётчиком -->
+        <div class="flex items-center justify-between text-xs text-fairyAmber font-semibold">
+          <div class="flex items-center gap-2">
+            <!-- Мини-иллюстрация стеклянной баночки с огоньком -->
+            <svg class="w-6 h-7" viewBox="0 0 28 32">
+              <rect x="8" y="2" width="12" height="3.5" rx="1.5" fill="#7c5636" />
+              <rect x="5" y="6" width="18" height="23" rx="6" fill="rgba(246,198,103,0.12)" stroke="#f6c667" stroke-width="1.4" />
+              <circle class="bulb-2" cx="14" cy="18" r="4.5" fill="#f6c667" />
+            </svg>
+            <span>Огонёк для тебя, Радость моя</span>
+          </div>
+          <span id="wishProgress" class="px-2.5 py-0.5 rounded-full bg-fairyGold/15 border border-fairyGold/30 text-fairyAmber">
+            Пожелание 1 из 25
+          </span>
+        </div>
+
+        <!-- Карточка с текстом пожелания -->
+        <div class="min-h-[148px] rounded-2xl bg-nightDeep/80 border border-fairyGold/20 p-4 flex items-center justify-center text-center shadow-inner">
+          <p id="wishBody" class="wish-card-anim text-[14.5px] sm:text-[15px] leading-relaxed text-creamText font-medium">
+            «Солнышко ясное, помни: даже если день выдался непростым, где-то есть человек, который искренне гордится тобой, верит в тебя и всегда готов выслушать без единого осуждения.»
+          </p>
+        </div>
+
+        <!-- Кнопка генератора -->
+        <button id="nextWishBtn" type="button"
+          class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#d99f38] via-fairyGold to-[#d99f38] text-nightWall font-extrabold text-sm sm:text-base shadow-[0_10px_26px_-6px_rgba(246,198,103,0.45)] active:scale-[0.97] transition-all flex items-center justify-center gap-2">
+          <span>Достать тёплое пожелание</span>
+          <span class="text-lg">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. НАША ИСТОРИЯ (ВЕСЬ ТЕКСТ СОХРАНЁН ПОЛНОСТЬЮ СЛОВО В СЛОВО ПО 4 ГЛАВАМ) -->
+    <section class="space-y-4">
+      <div class="reveal-block text-center space-y-0.5">
+        <h2 class="font-hand text-3xl sm:text-4xl font-bold text-fairyGold">
+          Наша история 📖
+        </h2>
+        <p class="text-xs text-sageMuted">Каждая строчка о том, как ты стала моим солнцем</p>
+      </div>
+
+      <!-- Тёмная деревянная полочка-разделитель -->
+      <div class="wood-shelf h-2.5 rounded-full mx-6"></div>
+
+      <!-- ГЛАВА 1: 22.09.25 -->
+      <article class="reveal-block room-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-forestMid/70 border border-fairyGold/25 text-fairyAmber">
+            22.09.25
+          </span>
+          <span class="text-xs font-semibold text-sageMuted">Глава I</span>
+        </div>
+
+        <h3 class="font-hand text-2xl font-bold text-fairyGold">
+          22.09.25 — Случайная встреча на тусовочном острове 🎮
+        </h3>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          Мы познакомились в игре Free Fire. У меня была гильдия, и я делал набор: там я на тусовочном острове стоял и искал людей через чат. И тут (по её словам, в тот момент она по чистой случайности решила зайти в тусовку, так как ей было скучно) я подошёл к ней и предложил в гильдию, она согласилась, и я её добавил, но мы с ней тогда особо не общались, она была для меня обычным участником. Первое впечатление было то, что она вроде и застенчивая, а вроде и уверенная, добрая, без оскорбительных слов, зашла в гильдию и стала быть одной из нас, играя с другими. С самого начала почти не контактировали: после того как она зашла, мы почти не общались, бывало на турнирах играли, а иногда просто в катках, но не более, даже в Телеграме чата не было с ней, она играла с моим братом и его друзьями из этой же гильдии.
+        </p>
+      </article>
+
+      <!-- ГЛАВА 2: 18.02.26 -->
+      <article class="reveal-block room-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-forestMid/70 border border-fairyGold/25 text-fairyAmber">
+            18.02.26
+          </span>
+          <span class="text-xs font-semibold text-sageMuted">Глава II</span>
+        </div>
+
+        <h3 class="font-hand text-2xl font-bold text-fairyGold">
+          18.02.26 — Когда появился свет и началось наше общение 💡
+        </h3>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          Мы стали чаще общаться, это было так. На зиму я перестал поднимать и совершенствовать гильдию, потому что война в Украине и свет выключали слишком часто, а где-то 15 февраля 26 года его начали давать надолго, и я решил начать играть. Было не с кем играть, так как все позабывали, и я решился всех стареньких из гильдии позвать играть, и она была в том же списке. Я ей написал в игре, дал ей свой Телеграм и сказал: напиши мне. Она написала на утро следующего дня, 18.02.26, и я ей рассказал, что у меня появился свет и есть возможность чаще играть, но не с кем, поэтому зову её. Она согласилась, и с того момента мы начали и общаться каждый день, и играть вместе. Довольно быстро у нас всё продвигалось, я ей помогал, так как она рассказала, что она застенчивая и ей тяжело общаться с людьми. Поэтому я ей очень часто помогал и ходил с ней по другим гильдиям. Я к ней уже тогда спустя неделю чувствовал интерес — не чувство любви или ещё чего-то, она меня просто заинтересовала, что мне хотелось ей помогать. В общем, с того дня мы начали теснее общаться. Нравилось мне больше всего в ней её доброта, отзывчивость и, возможно, странно, но и застенчивость тоже. А ещё её милый, спокойный, нежный голос. Момент, когда я понял, что она становится для меня особенным человеком, был чутка позже, месяца через три. Мне нравилось, когда мы с ней играли, мне нравился наш вайб, и я как будто начал ощущать, что я являюсь приоритетом в некоторых случаях. Она начала разделять мои интересы и делиться своими. Мы начали всё больше общаться, и мне нравилось с ней проводить всё свободное время. Я хотел стать для неё кем-то необычным, кем-то тем, на кого можно положиться, кому можно выговориться, с кем можно просто хорошо провести время и тем, кто будет её раз за разом пытаться порадовать чем-то необычным.
+        </p>
+      </article>
+
+      <!-- ГЛАВА 3: 20.10.26 -->
+      <article class="reveal-block room-card rounded-3xl p-5 space-y-3 border-fairyGold/40">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-fairyGold text-nightWall">
+            20.10.26 ❤️
+          </span>
+          <span class="text-xs font-semibold text-fairyAmber">Глава III</span>
+        </div>
+
+        <h3 class="font-hand text-2xl font-bold text-fairyGold">
+          20.10.26 — Два часа ночи и слова, которые греют сердце 💌
+        </h3>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          Я начал чувствовать, что ощущаю к ней что-то особенное, ещё месяца три назад. Мне тогда казалось, что просто так кажется, что это просто такая привязанность. Но чуть погодя я начал понимать, что она мне нравится. Я начал чаще о ней думать, хотел чаще с ней проводить время, больше радовать чем-то, чтобы она чаще замечала меня. И одновременно стараясь не спалиться, так как, по ощущениям, я очень даже выдавал себя. Я долго думал, когда и, главное, как ей можно об этом сказать, потому что тяжело каждый день видеть/слышать человека, которого любишь, и не высказать всё, что чувствуешь, а наоборот подавляя всё это. Я боялся, что если я ей это расскажу, она может перестать со мной общаться. И всё, завяли розы на морозе. Но в последние дни эти мысли начали прокручиваться всё больше и больше: «Если сейчас не сделаешь, то позже шанса может и не быть», «Если скажешь ей сейчас, она может отвергнуть, и ты можешь лишиться хорошего друга. А можешь высказаться, и она примет, а потом может начаться что-то новое, новые ощущения, ярче жизнь», — и я подумал: надо действовать, только смелости у меня тогда хватило только на то, чтобы сделать это под Новый год. Так было в планах недолгое время, пока не наступил вечер, когда я ложился спать. Я тогда примерно час не мог уснуть, думая об этом. Время примерно 12 ночи, и я решился написать в ближайшее удобное время и начал набирать текст — всё-таки не самые отсталые люди. Время примерно 2 ночи, я закончил.
+        </p>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          Все слова при написании признания крутились вокруг языка, не давая нормально всё сделать, но тут я дописываю конечную точку. Время — день, 2 часа дня, Даша в школе. Я подумал: идеальный момент, надо делать. Руки трясутся, сердце колотится, но я скинул. Через полчаса, не раньше, захожу в Телеграм, потому что очко сжалось до размеров атома от волнения, и вижу, что она ответила. Я перекрестился всем чем можно, я во все религии в тот момент поверил, и вижу, она ответила: «эти чувства взаимны». Мне резко стало жарко, холодно и ещё раз жарко. Радость пёрла настолько сильно, что я мог запитать ядерный реактор без каких-либо усилий. Ну и собственно с того момента я мог ей сказать, как сильно я её люблю и ценю.
+        </p>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          После признания и её ответа она запереживала, что она немногословно ответила и что я могу подумать, что она отстранилась, но на самом деле было не так. Она тоже волновалась в этот момент, и что это было неожиданно, но очень приятно, она была рада, что я заморочился и высказал.
+        </p>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          После этого я почувствовал облегчение, радость, неожиданность и ощущение того, что мне всё кажется, что всё так хорошо — не верилось очень сильно. Но одно оставалось фактом: я сказал ей, и это взаимно, теперь я могу не бояться и могу свободно говорить каждый день, что я к ней чувствую.
+        </p>
+      </article>
+
+      <!-- ГЛАВА 4: 27.11.26 -->
+      <article class="reveal-block room-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-forestMid/70 border border-fairyGold/25 text-fairyAmber">
+            27.11.26
+          </span>
+          <span class="text-xs font-semibold text-sageMuted">Глава IV</span>
+        </div>
+
+        <h3 class="font-hand text-2xl font-bold text-fairyGold">
+          27.11.26 — Месяц спустя: моё солнце даже на расстоянии ☀️
+        </h3>
+
+        <p class="text-[14px] leading-relaxed text-creamText/95">
+          С того момента прошёл месяц, а я её с каждым днём люблю всё больше и больше. Мне нравится в ней её забота, её доброта ко всем, чувство юмора, то, что она может всё выслушать и не осудить, то, как она может легко подхватить тему для разговора и накидать ещё больше возможных тем для обсуждения. Я люблю её безумно приятный голос, её завораживающие глазки, её ослепительную улыбку, красивые волосы, её милый смех. Люблю её за то, что она умеет радоваться мелочам, что с ней можно быть собой, за то, что даже сидя молча с ней ощущается тепло и уют, за то, что она умеет поддержать и рядом с ней настроение всегда поднимается, люблю за её честность, за то, что она, даже будучи так далеко, греет моё сердце будто солнце. Мы начали ещё ближе общаться, чуть больше доверять друг другу, делиться тем, как прошёл день, целями в жизни и проблемами, тем, что радует и что оскорбляет. Теперь и чувство ответственности какое-то есть: мы хоть и не встречаемся пока, но есть ощущение того, что мы чуть более чем друзья, и хотелось бы, чтобы, будучи рядом со мной, она чувствовала заботу, спокойствие, безопасность и т.д. и т.п. Хочется, чтобы она была счастлива, а я по возможности был бы этому причиной.
+        </p>
+      </article>
+    </section>
+
+    <!-- 7. ТЁПЛЫЙ НОЧНОЙ ФИНАЛ У ОКНА -->
+    <section class="reveal-block text-center space-y-3 pt-2">
+      <div class="forest-card rounded-3xl p-6 space-y-3">
+        <div class="text-3xl">🌧️🕯️💛</div>
+        <h2 class="font-hand text-3xl font-bold text-fairyGold">
+          Ты моё Солнышко ясное
+        </h2>
+        <p class="text-xs sm:text-sm leading-relaxed text-creamText/85">
+          Пусть за окном шум ночного дождя, густой туман и тёмный лес — в этой комнате для тебя всегда горит тёплая гирлянда. Возвращайся сюда в любую секунду, Дашенька.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ТЁМНЫЙ ДЕРЕВЯННЫЙ ПОЛ В САМОМ НИЗУ КОМНАТЫ -->
+  <footer class="wooden-floor-bar relative z-10 py-4 text-center text-xs font-semibold text-sageMuted/80">
+    Сделано с любовью и ночным уютом для Даши · 22.09.25 — навсегда 🕯️
+  </footer>
+
+  <script>
+    /**
+     * 0. АТМОСФЕРНЫЙ НОЧНОЙ ДОЖДЬ И ТУМАННЫЕ ОГОНЬКИ НА ФОНЕ (CANVAS)
+     */
+    (function initNightRainCanvas() {
+      const canvas = document.getElementById('nightRainCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let drops = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(55, Math.floor(width / 8));
+        drops = [];
+        for (let i = 0; i < count; i++) {
+          drops.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            len: 10 + Math.random() * 14,
+            speed: 3.5 + Math.random() * 3.5,
+            alpha: 0.08 + Math.random() * 0.14
+          });
+        }
+      }
+
+      function animateRain() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = 1;
+        ctx.lineCap = 'round';
+
+        for (let i = 0; i < drops.length; i++) {
+          const d = drops[i];
+          ctx.strokeStyle = `rgba(184, 212, 198, ${d.alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - 2.5, d.y + d.len);
+          ctx.stroke();
+
+          d.x -= 0.7;
+          d.y += d.speed;
+
+          if (d.y > height) {
+            d.y = -20;
+            d.x = Math.random() * (width + 40);
+          }
+          if (d.x < -10) {
+            d.x = width + 10;
+          }
+        }
+        requestAnimationFrame(animateRain);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animateRain();
+    })();
+
+    /**
+     * ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ: ВСПЛЫВАЮЩИЕ ИСКОРКИ И СЕРДЕЧКИ ПРИ НАЖАТИЯХ
+     */
+    function spawnCozyParticles(x, y, symbols = ['✨', '💛', '🌿', '🤍', '🕯️'], count = 8) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-bit text-base select-none';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+        const dist = 45 + Math.random() * 75;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 30;
+        const rot = (Math.random() * 60 - 30) + 'deg';
+
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--dx', `${dx}px`);
+        el.style.setProperty('--dy', `${dy}px`);
+        el.style.setProperty('--rot', rot);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+    }
+
+    /**
+     * 1. ПЛАВНАЯ СМЕНА ВСЕХ 9 ЛАСКОВЫХ ИМЁН ДАШИ (КАЖДЫЕ 3.5 СЕК И ПО ТАПУ)
+     */
+    (function initDarlingNames() {
+      const names = [
+        'Даша 💛',
+        'Дашенька 🌿',
+        'Дашечка 🤍',
+        'Дашуля 🌸',
+        'Радость моя ✨',
+        'Солнце ☀️',
+        'Солнце ясное 💛',
+        'Солнышко 🕯️',
+        'Солнышко ясное ✨'
+      ];
+      let idx = 1;
+      const nameEl = document.getElementById('darlingName');
+      const tapBtn = document.getElementById('nameTapBtn');
+
+      function changeName() {
+        nameEl.classList.add('name-hidden');
+        setTimeout(() => {
+          idx = (idx + 1) % names.length;
+          nameEl.textContent = names[idx];
+          nameEl.classList.remove('name-hidden');
+        }, 280);
+      }
+
+      let timer = setInterval(changeName, 3500);
+
+      tapBtn.addEventListener('click', (e) => {
+        clearInterval(timer);
+        changeName();
+        const rect = tapBtn.getBoundingClientRect();
+        spawnCozyParticles(
+          e.clientX || rect.left + rect.width / 2,
+          e.clientY || rect.top + rect.height / 2,
+          ['💛', '☀️', '✨', '🕯️'],
+          7
+        );
+        timer = setInterval(changeName, 3500);
+      });
+    })();
+
+    /**
+     * 2. ЖИВЫЕ ИНТЕРАКТИВНЫЕ СТИКЕРЫ НОЧНОЙ КОМНАТЫ
+     */
+    (function initLiveStickers() {
+      const stickerQuotes = {
+        cat: [
+          'Мурзик смотрит на капли дождя за ночным окном: «Дашенька, ты самая уютная на свете!» 🐱🌧️',
+          'Котёнок жмурится от тепла гирлянды и передаёт тебе мягкий ночной мур-мур 🤍',
+          'Мурзик шепчет под шум дождя: «Кто-то очень сильно скучает по твоему нежному голосу!» 🕯️'
+        ],
+        bear: [
+          'Мишутка под тёмно-зелёным пледом крепко обнимает тебя, Дашуля! 🧸💚',
+          'Плюшевый мишка охраняет твой спокойный ночной сон и безопасность 🤍✨',
+          'Мишка шепчет: «Укутывайся потеплее, Радость моя, ты всегда под самой тёплой защитой!» 💛'
+        ],
+        plant: [
+          'Росточек поймал капельку дождя: «Наши чувства растут с каждым днём всё сильнее!» 🌱💧',
+          'Листочек плюща шелестит в ночи: «Дашечка, твоя улыбка — лучшее солнце для этой комнаты!» 🍃',
+          'Маленький росток напоминает: даже сквозь ночной туман и расстояние ты греешь сердце 💚'
+        ],
+        sun: [
+          'Тёплый ночник-солнышко сияет для тебя: «Ты светишь ярче всех гирлянд в этой комнате!» ☀️💛',
+          'Золотой лучик коснулся тебя в темноте: «Улыбнись прямо сейчас, тебе это безумно идёт!» ✨',
+          'Ночник шепчет: «Даже ночью ты остаёшься чьим-то главным Солнышком ясным!» 🕯️'
+        ]
+      };
+
+      const counts = { cat: 0, bear: 0, plant: 0, sun: 0 };
+      const bubbleEl = document.getElementById('stickerBubble');
+      const buttons = document.querySelectorAll('.live-sticker');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const type = btn.dataset.sticker;
+
+          btn.classList.remove('sticker-hop');
+          void btn.offsetWidth;
+          btn.classList.add('sticker-hop');
+
+          const list = stickerQuotes[type];
+          bubbleEl.textContent = list[counts[type] % list.length];
+          counts[type]++;
+
+          const rect = btn.getBoundingClientRect();
+          const cx = e.clientX || rect.left + rect.width / 2;
+          const cy = e.clientY || rect.top + rect.height / 2;
+          const icons = type === 'plant' ? ['💧', '🌿', '💚'] :
+                        type === 'sun' ? ['☀️', '✨', '💛'] :
+                        ['💛', '🤍', '✨'];
+          spawnCozyParticles(cx, cy, icons, 8);
+        });
+      });
+    })();
+
+    /**
+     * 3. ЖИВОЙ ТАЙМЕР В РЕАЛЬНОМ ВРЕМЕНИ ДЛЯ 3 ДАТ
+     */
+    (function initLiveTimer() {
+      const dates = {
+        meet: {
+          start: new Date('2025-09-22T00:00:00'),
+          heading: '22.09.25 — Знакомство в Free Fire',
+          note: '22 сентября 2025 · случайная встреча на тусовочном острове'
+        },
+        chat: {
+          start: new Date('2026-02-18T09:00:00'),
+          heading: '18.02.26 — Начали общаться каждый день',
+          note: '18 февраля 2026 · утро, с которого мы стали проводить вместе всё свободное время'
+        },
+        love: {
+          start: new Date('2026-10-20T14:00:00'),
+          heading: '20.10.26 — День признания',
+          note: '20 октября 2026 · 14:00 — момент, когда прозвучало «эти чувства взаимны»'
+        }
+      };
+
+      let currentKey = 'love';
+      const tabs = document.querySelectorAll('.date-tab');
+      const headingEl = document.getElementById('timerHeading');
+      const noteEl = document.getElementById('timerNote');
+
+      const elDays = document.getElementById('val-days');
+      const elHours = document.getElementById('val-hours');
+      const elMinutes = document.getElementById('val-minutes');
+      const elSeconds = document.getElementById('val-seconds');
+
+      const lblDays = document.getElementById('lbl-days');
+      const lblHours = document.getElementById('lbl-hours');
+      const lblMinutes = document.getElementById('lbl-minutes');
+      const lblSeconds = document.getElementById('lbl-seconds');
+
+      function pluralRu(n, forms) {
+        const mod100 = n % 100;
+        const mod10 = n % 10;
+        if (mod100 > 4 && mod100 < 20) return forms[2];
+        if (mod10 === 1) return forms[0];
+        if (mod10 >= 2 && mod10 <= 4) return forms[1];
+        return forms[2];
+      }
+
+      function tick() {
+        const now = new Date();
+        const diff = Math.max(0, now - dates[currentKey].start);
+        const totalSec = Math.floor(diff / 1000);
+
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        elDays.textContent = days;
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+
+        lblDays.textContent = pluralRu(days, ['день', 'дня', 'дней']);
+        lblHours.textContent = pluralRu(hours, ['час', 'часа', 'часов']);
+        lblMinutes.textContent = pluralRu(minutes, ['минута', 'минуты', 'минут']);
+        lblSeconds.textContent = pluralRu(seconds, ['секунда', 'секунды', 'секунд']);
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentKey = tab.dataset.date;
+          tabs.forEach(t => {
+            t.className = 'date-tab py-2 px-1.5 rounded-xl text-xs font-medium text-sageMuted transition-all';
+          });
+          tab.className = 'date-tab active py-2 px-1.5 rounded-xl text-xs font-bold bg-fairyGold text-nightWall shadow-md transition-all';
+
+          headingEl.textContent = dates[currentKey].heading;
+          noteEl.textContent = dates[currentKey].note;
+          tick();
+        });
+      });
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /**
+     * 4. БАНОЧКА С 25 НЕПОВТОРЯЮЩИМИСЯ ПОЖЕЛАНИЯМИ (ЛОГИКА КОЛОДЫ)
+     */
+    (function initWishDeck() {
+      const wishes = [
+        "Солнышко ясное, помни: даже если день выдался непростым, где-то есть человек, который искренне гордится тобой, верит в тебя и всегда готов выслушать без единого осуждения.",
+        "Доброе утро, Дашенька! Пусть сегодняшний день подарит тебе повод для той самой ослепительной улыбки, от которой у меня на душе становится светло.",
+        "Дашуля, если ты сейчас устала или загрустила — просто сделай глубокий вдох. Ты не обязана со всем справляться в одиночку, я всегда рядом, чтобы поддержать тебя.",
+        "Радость моя, твой спокойный и нежный голос — моё любимое лекарство от любой суеты. Спасибо тебе просто за то, что ты есть в моей жизни.",
+        "Спокойной ночи, Солнце моё ясное. Укутывайся в тёплый плед под шум дождя, пусть тебе приснятся самые добрые сны, а все тревоги останутся за окном.",
+        "Дашечка, никогда не сомневайся в себе. В тебе столько доброты, чуткости и внутреннего света, что рядом с тобой хочется становиться лучше.",
+        "Знаешь, Солнышко, даже когда мы просто молчим вдвоём — в этой тишине столько тепла и уюта, сколько не найти нигде больше.",
+        "Даша, пусть сегодня с тобой случится какая-нибудь приятная мелочь — ведь ты умеешь радоваться им так искренне, как никто другой.",
+        "Моё Солнце ясное, даже на расстоянии ты согреваешь моё сердце сильнее любого лета. Береги себя, пожалуйста.",
+        "Дашенька, если вдруг захочется выговориться, поплакать или просто помолчать — напиши мне. С тобой можно быть настоящей, без стеснения.",
+        "Я обожаю твой милый смех, Дашуля! Пусть сегодня у тебя будет минимум десяток поводов засмеяться от души.",
+        "Радость моя, твои завораживающие глазки и улыбка заслуживают того, чтобы светиться от счастья каждый день. Я очень постараюсь быть для этого причиной.",
+        "Дашечка, помни: рядом со мной ты всегда в безопасности. Никакого осуждения — только забота, спокойствие и понимание.",
+        "Солнце моё, если в школе или делах сегодня что-то не заладилось — не расстраивайся. Ты умничка, и у тебя обязательно всё получится!",
+        "С каждым днём я люблю тебя всё сильнее, Дашенька. Ты превратила обычные вечера в самое ценное время суток.",
+        "Дашуля, спасибо за твою честность и доверие. То, что мы делимся друг с другом самым важным, я ценю больше всего на свете.",
+        "Солнышко ясное, пусть этот день будет к тебе таким же добрым и мягким, как ты добра ко всем окружающим.",
+        "Когда я вспоминаю то самое сообщение «эти чувства взаимны», внутри до сих пор разливается невероятное тепло. Спасибо тебе за это счастье, Даша!",
+        "Дашечка, не забывай сегодня вкусно покушать, попить тёплого чаю и немного отдохнуть. Твоё самочувствие для меня на первом месте.",
+        "Радость моя, ты удивительным образом сочетаешь в себе нежную застенчивость и невероятную внутреннюю силу. Восхищаюсь тобой!",
+        "Пусть у тебя сегодня будет лёгкое настроение, Солнце! А если тучки всё-таки набегут — заходи в нашу ночную комнату, я уже зажёг для тебя гирлянду.",
+        "Дашенька, мне так нравится, как легко ты подхватываешь любую тему для разговора. С тобой никогда не бывает скучно ни минуты.",
+        "Дашуля, пусть все твои цели и мечты обязательно сбудутся. А я буду рядом, чтобы радоваться каждой твоей победе.",
+        "Дашечка, твои красивые волосы, нежный голос и добрая душа — для меня нет никого прекраснее тебя во всём мире.",
+        "Спасибо той случайности на тусовочном острове и тому февральскому утру, которые подарили мне тебя, Солнце ясное! 🕯️💛"
+      ];
+
+      let deck = [];
+      let currentIdx = 0;
+
+      const bodyEl = document.getElementById('wishBody');
+      const progressEl = document.getElementById('wishProgress');
+      const nextBtn = document.getElementById('nextWishBtn');
+
+      function buildDeck(exclude) {
+        deck = [];
+        for (let i = 0; i < wishes.length; i++) {
+          if (i !== exclude) deck.push(i);
+        }
+      }
+
+      buildDeck(0);
+
+      nextBtn.addEventListener('click', (e) => {
+        if (deck.length === 0) {
+          buildDeck(currentIdx);
+        }
+        const pick = Math.floor(Math.random() * deck.length);
+        currentIdx = deck.splice(pick, 1)[0];
+
+        bodyEl.classList.remove('wish-card-anim');
+        void bodyEl.offsetWidth;
+        bodyEl.textContent = `«${wishes[currentIdx]}»`;
+        bodyEl.classList.add('wish-card-anim');
+
+        progressEl.textContent = `Пожелание ${currentIdx + 1} из ${wishes.length}`;
+
+        const rect = nextBtn.getBoundingClientRect();
+        spawnCozyParticles(
+          e.clientX || rect.left + rect.width / 2,
+          e.clientY || rect.top + rect.height / 2,
+          ['✨', '💛', '🕯️', '🌿'],
+          9
+        );
+      });
+    })();
+
+    /**
+     * 5. ПЛАВНОЕ ПОЯВЛЕНИЕ КАРТОЧЕК ПРИ ПРОКРУТКЕ
+     */
+    (function initScrollObserver() {
+      const blocks = document.querySelectorAll('.reveal-block');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      blocks.forEach(b => observer.observe(b));
+    })();
+  </script>
+</body>
+</html>
