@@ -173,29 +173,112 @@
       animation: windowRainFall linear infinite;
     }
 
-    /* Стекающие капельки конденсата на стекле окна */
-    @keyframes glassDrip {
+    /* Мягкое новогоднее падение снежинок за панорамным окном */
+    @keyframes windowSnowFall {
       0% {
-        transform: translateY(0px) scaleY(1);
-        opacity: 0.2;
+        transform: translate(0px, -14px);
+        opacity: 0;
       }
-      30% {
-        opacity: 0.85;
+      18% {
+        opacity: 0.78;
+      }
+      50% {
+        transform: translate(6px, 76px);
+      }
+      85% {
+        opacity: 0.62;
       }
       100% {
-        transform: translateY(42px) scaleY(1.25);
+        transform: translate(-4px, 166px);
         opacity: 0;
       }
     }
 
-    .glass-drop {
-      animation: glassDrip 5.5s infinite ease-in;
+    .window-snow {
+      animation: windowSnowFall linear infinite;
     }
 
-    /* Живые анимированные стикеры: дыхание и покачивание */
+    /* Лёгкое мерцание огоньков на мини-ёлочке */
+    @keyframes treeLightTwinkle {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .tree-bulb-1 { animation: treeLightTwinkle 2.1s infinite ease-in-out; transform-origin: center; }
+    .tree-bulb-2 { animation: treeLightTwinkle 2.9s infinite ease-in-out 0.6s; transform-origin: center; }
+    .tree-bulb-3 { animation: treeLightTwinkle 2.5s infinite ease-in-out 1.2s; transform-origin: center; }
+
+    /* Едва заметный морозный блик в углах окна */
+    @keyframes frostShimmer {
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 0.68; }
+    }
+    .window-frost {
+      animation: frostShimmer 5.5s infinite ease-in-out;
+    }
+
+    /* Деликатный мороз и иней по краям и углам всего экрана */
+    .screen-frost-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: opacity 0.65s ease;
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(220, 238, 245, 0.14) 0%, transparent 32%),
+        radial-gradient(ellipse at 100% 0%, rgba(220, 238, 245, 0.14) 0%, transparent 32%),
+        radial-gradient(ellipse at 0% 100%, rgba(210, 232, 242, 0.13) 0%, transparent 34%),
+        radial-gradient(ellipse at 100% 100%, rgba(210, 232, 242, 0.13) 0%, transparent 34%),
+        inset 0 0 0 transparent;
+      box-shadow:
+        inset 0 0 42px rgba(214, 235, 245, 0.14),
+        inset 0 0 95px rgba(186, 216, 230, 0.08);
+    }
+
+    .frost-corner-svg {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      opacity: 0.55;
+      filter: drop-shadow(0 0 6px rgba(220, 240, 250, 0.28));
+      animation: frostShimmer 7s infinite ease-in-out;
+    }
+
+    @media (min-width: 640px) {
+      .frost-corner-svg {
+        width: 145px;
+        height: 145px;
+        opacity: 0.62;
+      }
+    }
+
+    /* Праздничное мерцание золотых и рубиновых огоньков гирлянды */
+    @keyframes festiveGlow {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(246, 198, 103, 0.95));
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.86);
+        filter: drop-shadow(0 0 4px rgba(246, 198, 103, 0.4));
+      }
+    }
+    .festive-bulb-a { animation: festiveGlow 2.1s infinite ease-in-out; transform-origin: center; }
+    .festive-bulb-b { animation: festiveGlow 2.8s infinite ease-in-out 0.65s; transform-origin: center; }
+    .festive-bulb-c { animation: festiveGlow 2.4s infinite ease-in-out 1.3s; transform-origin: center; }
+
+    /* Мягкое сияние звезды на ёлке */
+    @keyframes starHaloPulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.18); }
+    }
+    .star-halo { animation: starHaloPulse 2.8s infinite ease-in-out; transform-origin: center; }
+
+    /* Плавное дыхание стикеров в покое */
     @keyframes stickerIdle {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-4px) rotate(1.8deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
 
     .sticker-idle {
@@ -283,6 +366,47 @@
       animation: musicGlowPulse 2.4s infinite ease-in-out;
     }
 
+    /* Локальный свет настольной лампы в комнате (не заливает весь сайт) */
+    #deskLampInteractive {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 128px 38px;
+    }
+    #deskLampInteractive:active {
+      transform: scale(0.97);
+    }
+
+    #lampPullChain {
+      transform-origin: 136px 14px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes chainSwing {
+      0% { transform: rotate(0deg) translateY(0px); }
+      25% { transform: rotate(7deg) translateY(3px); }
+      55% { transform: rotate(-5deg) translateY(1px); }
+      80% { transform: rotate(2.5deg) translateY(0px); }
+      100% { transform: rotate(0deg) translateY(0px); }
+    }
+
+    .chain-swing-anim {
+      animation: chainSwing 0.65s ease-out;
+    }
+
+    .lamp-light-layer {
+      opacity: 0;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .lamp-is-on .lamp-light-layer {
+      opacity: 1;
+    }
+
+    #lampShadeFill {
+      transition: fill 0.5s ease, stroke 0.5s ease;
+    }
+
     /* Кастомная шкала прогресса плеера */
     input[type="range"].room-scrubber {
       -webkit-appearance: none;
@@ -323,146 +447,223 @@
   <!-- ЛЁГКИЙ ФОНОВЫЙ СЛОЙ ДОЖДЕВЫХ ИСКОР И КАПЕЛЬ НА ЭКРАНЕ (CANVAS) -->
   <canvas id="nightRainCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45"></canvas>
 
+  <!-- ДЕЛИКАТНЫЙ МОРОЗ И ИНЕЙ ПО КРАЯМ И УГЛАМ ЭКРАНА -->
+  <div id="screenFrostOverlay" class="screen-frost-overlay" aria-hidden="true">
+    <!-- Верхний левый угол -->
+    <svg class="frost-corner-svg top-0 left-0" viewBox="0 0 120 120" fill="none" stroke="rgba(228, 242, 248, 0.85)" stroke-linecap="round">
+      <path d="M0,26 Q22,22 36,0 M0,48 Q30,36 56,0 M0,72 Q18,62 34,42 M18,0 Q20,24 8,44 M42,0 Q42,18 28,32" stroke-width="1.3" opacity="0.7" />
+      <path d="M12,18 L24,14 M18,28 L26,26 M28,12 L34,20 M8,58 L18,52 M50,10 L58,16 M34,42 L44,38 M34,42 L36,52" stroke-width="1" opacity="0.55" />
+      <circle cx="18" cy="14" r="1.2" fill="#eef7fb" stroke="none" opacity="0.8" />
+      <circle cx="42" cy="22" r="1" fill="#eef7fb" stroke="none" opacity="0.65" />
+      <circle cx="12" cy="48" r="1.1" fill="#eef7fb" stroke="none" opacity="0.7" />
+    </svg>
+
+    <!-- Верхний правый угол -->
+    <svg class="frost-corner-svg top-0 right-0" style="transform: scaleX(-1); animation-delay: 1.5s;" viewBox="0 0 120 120" fill="none" stroke="rgba(228, 242, 248, 0.85)" stroke-linecap="round">
+      <path d="M0,26 Q22,22 36,0 M0,48 Q30,36 56,0 M0,72 Q18,62 34,42 M18,0 Q20,24 8,44 M42,0 Q42,18 28,32" stroke-width="1.3" opacity="0.7" />
+      <path d="M12,18 L24,14 M18,28 L26,26 M28,12 L34,20 M8,58 L18,52 M50,10 L58,16 M34,42 L44,38 M34,42 L36,52" stroke-width="1" opacity="0.55" />
+      <circle cx="18" cy="14" r="1.2" fill="#eef7fb" stroke="none" opacity="0.8" />
+      <circle cx="42" cy="22" r="1" fill="#eef7fb" stroke="none" opacity="0.65" />
+      <circle cx="12" cy="48" r="1.1" fill="#eef7fb" stroke="none" opacity="0.7" />
+    </svg>
+
+    <!-- Нижний левый угол -->
+    <svg class="frost-corner-svg bottom-0 left-0" style="transform: scaleY(-1); animation-delay: 2.8s;" viewBox="0 0 120 120" fill="none" stroke="rgba(228, 242, 248, 0.8)" stroke-linecap="round">
+      <path d="M0,24 Q20,20 34,0 M0,46 Q28,34 52,0 M0,68 Q16,58 30,40 M16,0 Q18,22 8,40" stroke-width="1.2" opacity="0.65" />
+      <path d="M10,16 L22,12 M16,26 L24,24 M26,10 L32,18 M6,54 L16,48 M30,40 L40,36" stroke-width="1" opacity="0.5" />
+      <circle cx="14" cy="12" r="1.1" fill="#eef7fb" stroke="none" opacity="0.75" />
+      <circle cx="38" cy="20" r="0.9" fill="#eef7fb" stroke="none" opacity="0.6" />
+    </svg>
+
+    <!-- Нижний правый угол -->
+    <svg class="frost-corner-svg bottom-0 right-0" style="transform: scale(-1, -1); animation-delay: 4.1s;" viewBox="0 0 120 120" fill="none" stroke="rgba(228, 242, 248, 0.8)" stroke-linecap="round">
+      <path d="M0,24 Q20,20 34,0 M0,46 Q28,34 52,0 M0,68 Q16,58 30,40 M16,0 Q18,22 8,40" stroke-width="1.2" opacity="0.65" />
+      <path d="M10,16 L22,12 M16,26 L24,24 M26,10 L32,18 M6,54 L16,48 M30,40 L40,36" stroke-width="1" opacity="0.5" />
+      <circle cx="14" cy="12" r="1.1" fill="#eef7fb" stroke="none" opacity="0.75" />
+      <circle cx="38" cy="20" r="0.9" fill="#eef7fb" stroke="none" opacity="0.6" />
+    </svg>
+  </div>
+
   <!-- ВЕРХНИЙ КАРНИЗ С ТЁПЛОЙ ГИРЛЯНДОЙ И СВИСАЮЩИМ НОЧНЫМ ПЛЮЩОМ -->
   <header class="relative z-10 w-full overflow-hidden pointer-events-none select-none">
-    <!-- Нить тёплой гирлянды по потолку -->
-    <svg class="w-full h-16 block" viewBox="0 0 420 64" preserveAspectRatio="none">
-      <!-- Провод гирлянды -->
-      <path d="M-5,8 Q105,36 210,12 Q315,36 425,8" fill="none" stroke="#4a3828" stroke-width="1.6" opacity="0.85" />
-      <!-- Тёплые лампочки, ярко светящие в полутьме -->
-      <g class="bulb-1">
-        <circle cx="42" cy="19" r="12" fill="#f6c667" opacity="0.25" />
-        <circle cx="42" cy="19" r="4.4" fill="#ffd98e" />
+    <!-- Двойная праздничная гирлянда по потолку -->
+    <svg class="w-full h-20 block" viewBox="0 0 420 80" preserveAspectRatio="none">
+      <!-- Верхний провод гирлянды -->
+      <path d="M-5,8 Q105,40 210,12 Q315,40 425,8" fill="none" stroke="#4a3828" stroke-width="1.8" opacity="0.9" />
+      <!-- Второй нижний ярус гирлянды -->
+      <path d="M-5,22 Q70,56 140,26 Q210,60 280,26 Q350,56 425,22" fill="none" stroke="#3a2b1e" stroke-width="1.4" opacity="0.8" />
+      <!-- Тёплые, янтарные, кремовые и мягко-рубиновые лампочки верхнего ряда -->
+      <g class="festive-bulb-a">
+        <circle cx="42" cy="21" r="15" fill="#f6c667" opacity="0.34" />
+        <circle cx="42" cy="21" r="4.8" fill="#ffd98e" />
       </g>
-      <g class="bulb-2">
-        <circle cx="105" cy="24" r="14" fill="#f6c667" opacity="0.32" />
-        <circle cx="105" cy="24" r="4.8" fill="#fff0be" />
+      <g class="festive-bulb-b">
+        <circle cx="105" cy="27" r="17" fill="#fff0be" opacity="0.36" />
+        <circle cx="105" cy="27" r="5.2" fill="#fff8de" />
       </g>
-      <g class="bulb-3">
-        <circle cx="168" cy="17" r="12" fill="#f6c667" opacity="0.25" />
-        <circle cx="168" cy="17" r="4.4" fill="#ffd98e" />
+      <g class="festive-bulb-c">
+        <circle cx="168" cy="19" r="14" fill="#d96b6b" opacity="0.28" />
+        <circle cx="168" cy="19" r="4.5" fill="#ff9e9e" />
       </g>
-      <g class="bulb-1">
-        <circle cx="248" cy="17" r="12" fill="#f6c667" opacity="0.25" />
-        <circle cx="248" cy="17" r="4.4" fill="#ffd98e" />
+      <g class="festive-bulb-a">
+        <circle cx="248" cy="19" r="15" fill="#f6c667" opacity="0.34" />
+        <circle cx="248" cy="19" r="4.8" fill="#ffd98e" />
       </g>
-      <g class="bulb-2">
-        <circle cx="315" cy="24" r="14" fill="#f6c667" opacity="0.32" />
-        <circle cx="315" cy="24" r="4.8" fill="#fff0be" />
+      <g class="festive-bulb-b">
+        <circle cx="315" cy="27" r="17" fill="#fff0be" opacity="0.36" />
+        <circle cx="315" cy="27" r="5.2" fill="#fff8de" />
       </g>
-      <g class="bulb-3">
-        <circle cx="378" cy="19" r="12" fill="#f6c667" opacity="0.25" />
-        <circle cx="378" cy="19" r="4.4" fill="#ffd98e" />
+      <g class="festive-bulb-c">
+        <circle cx="378" cy="21" r="14" fill="#d96b6b" opacity="0.28" />
+        <circle cx="378" cy="21" r="4.5" fill="#ff9e9e" />
+      </g>
+      <!-- Огоньки второго яруса -->
+      <g class="festive-bulb-b">
+        <circle cx="70" cy="40" r="12" fill="#f6c667" opacity="0.28" />
+        <circle cx="70" cy="40" r="3.6" fill="#ffd98e" />
+      </g>
+      <g class="festive-bulb-c">
+        <circle cx="140" cy="26" r="11" fill="#fff0be" opacity="0.28" />
+        <circle cx="140" cy="26" r="3.4" fill="#fff6d6" />
+      </g>
+      <g class="festive-bulb-a">
+        <circle cx="210" cy="42" r="13" fill="#f6c667" opacity="0.34" />
+        <circle cx="210" cy="42" r="4.0" fill="#ffd98e" />
+      </g>
+      <g class="festive-bulb-b">
+        <circle cx="280" cy="26" r="11" fill="#d96b6b" opacity="0.24" />
+        <circle cx="280" cy="26" r="3.4" fill="#ff9e9e" />
+      </g>
+      <g class="festive-bulb-c">
+        <circle cx="350" cy="40" r="12" fill="#fff0be" opacity="0.28" />
+        <circle cx="350" cy="40" r="3.6" fill="#fff6d6" />
       </g>
     </svg>
 
-    <!-- Свисающая лиана плюща слева -->
-    <svg class="vine-sway-left absolute top-0 left-1 w-16 h-36 opacity-90" viewBox="0 0 64 140">
-      <path d="M18,0 Q26,45 14,88 Q8,112 20,132" fill="none" stroke="#1e3d2b" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M19,20 C6,18 4,30 17,32 Z" fill="#285239" />
-      <path d="M21,36 C35,32 37,45 22,47 Z" fill="#183323" />
-      <path d="M17,56 C4,54 3,67 16,68 Z" fill="#326346" />
-      <path d="M16,74 C30,71 31,84 16,85 Z" fill="#1e3d2b" />
-      <path d="M13,94 C2,94 2,106 14,106 Z" fill="#285239" />
-      <path d="M17,112 C28,111 28,123 17,123 Z" fill="#183323" />
+    <!-- Свисающий слева ночной плющ -->
+    <svg class="vine-sway-left absolute top-0 left-0 w-24 h-36 opacity-90" viewBox="0 0 100 150">
+      <path d="M18,0 Q26,45 14,90 Q8,118 20,142" fill="none" stroke="#264d36" stroke-width="2.4" stroke-linecap="round" />
+      <ellipse cx="12" cy="28" rx="8" ry="4.5" transform="rotate(-30 12 28)" fill="#2d593e" />
+      <ellipse cx="26" cy="46" rx="8.5" ry="4.5" transform="rotate(25 26 46)" fill="#497d5d" />
+      <ellipse cx="10" cy="70" rx="8" ry="4.5" transform="rotate(-25 10 70)" fill="#1d3d29" />
+      <ellipse cx="22" cy="95" rx="7.5" ry="4" transform="rotate(30 22 95)" fill="#2d593e" />
+      <ellipse cx="14" cy="122" rx="7" ry="3.8" transform="rotate(-20 14 122)" fill="#497d5d" />
     </svg>
 
-    <!-- Свисающая лиана плюща справа -->
-    <svg class="vine-sway-right absolute top-0 right-1 w-16 h-36 opacity-90" viewBox="0 0 64 140">
-      <path d="M46,0 Q38,48 50,92 Q54,114 42,130" fill="none" stroke="#1e3d2b" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M45,22 C58,20 59,32 46,34 Z" fill="#285239" />
-      <path d="M43,40 C29,36 28,49 42,50 Z" fill="#183323" />
-      <path d="M46,60 C59,58 60,71 47,72 Z" fill="#326346" />
-      <path d="M48,78 C34,75 33,88 48,89 Z" fill="#1e3d2b" />
-      <path d="M50,98 C60,97 60,109 49,109 Z" fill="#285239" />
+    <!-- Свисающий справа ночной плющ -->
+    <svg class="vine-sway-right absolute top-0 right-0 w-24 h-36 opacity-90" viewBox="0 0 100 150">
+      <path d="M82,0 Q74,48 86,94 Q92,120 78,144" fill="none" stroke="#264d36" stroke-width="2.4" stroke-linecap="round" />
+      <ellipse cx="88" cy="30" rx="8" ry="4.5" transform="rotate(30 88 30)" fill="#2d593e" />
+      <ellipse cx="74" cy="50" rx="8.5" ry="4.5" transform="rotate(-25 74 50)" fill="#497d5d" />
+      <ellipse cx="90" cy="75" rx="8" ry="4.5" transform="rotate(25 90 75)" fill="#1d3d29" />
+      <ellipse cx="78" cy="100" rx="7.5" ry="4" transform="rotate(-30 78 100)" fill="#2d593e" />
+      <ellipse cx="84" cy="126" rx="7" ry="3.8" transform="rotate(20 84 126)" fill="#497d5d" />
     </svg>
   </header>
 
-  <!-- ОСНОВНОЙ МОБИЛЬНЫЙ КОНТЕЙНЕР КОМНАТЫ -->
-  <main class="relative z-10 max-w-[480px] mx-auto px-4 pb-16 space-y-8 -mt-4">
+  <!-- ОСНОВНОЙ КОНТЕЙНЕР НОЧНОЙ КОМНАТЫ -->
+  <main class="relative z-10 max-w-xl mx-auto px-4 pb-16 -mt-4 space-y-6">
 
-    <!-- 1. ПРИВЕТСТВИЕ И ИНТЕРАКТИВНОЕ ИМЯ -->
-    <section class="reveal-block in-view text-center space-y-2 pt-1">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-nightCard/90 border border-fairyGold/25 text-xs font-semibold text-fairyAmber shadow-sm">
+    <!-- 1. ВЕРХНЕЕ ПРИВЕТСТВИЕ С 9 ЛАСКОВЫМИ ИМЕНАМИ ДАШИ + АУДИОПЛЕЕР 'music.m4a' -->
+    <section class="reveal-block in-view text-center space-y-3 pt-1">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full room-card text-xs font-semibold text-fairyAmber">
         <span>🌧️</span>
-        <span>Маленький уютный уголок для</span>
+        <span>Ночь, дождь за окном и наша тёплая комната</span>
         <span>🕯️</span>
       </div>
 
-      <div>
-        <button id="nameTapBtn" type="button" class="group w-full py-1 focus:outline-none">
+      <!-- Выразительный новогодний баннер-приветствие и переключатель снегопада -->
+      <div class="flex flex-col items-center gap-2 pt-0.5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-forestDeep/95 via-[#2a1f16]/95 to-forestDeep/95 border border-fairyGold/45 shadow-[0_0_24px_-4px_rgba(246,198,103,0.45)] text-xs sm:text-sm font-bold text-fairyAmber">
+          <span>✨</span>
+          <span>С наступающим Новым годом, Даша!</span>
+          <span>🎄</span>
+        </div>
+        <button id="snowToggleBtn" type="button" aria-label="Включить или приостановить снегопад"
+          class="px-3 py-1 rounded-full bg-forestDeep/85 border border-fairyGold/30 text-[11px] font-semibold text-creamText/90 hover:text-fairyAmber transition-colors focus:outline-none">
+          ❄️ Снег: вкл
+        </button>
+      </div>
+
+      <div class="space-y-1">
+        <p class="text-xs uppercase tracking-[0.18em] text-sageMuted font-semibold">
+          Добро пожаловать домой,
+        </p>
+
+        <button id="nameTapBtn" type="button" aria-label="Нажми, чтобы сменить ласковое обращение"
+          class="group inline-flex flex-col items-center focus:outline-none">
           <h1 id="darlingName"
-            class="name-transition font-hand text-5xl sm:text-6xl font-bold text-fairyGold leading-tight drop-shadow-[0_2px_12px_rgba(246,198,103,0.3)]">
+            class="name-transition font-hand text-5xl sm:text-6xl font-bold text-fairyGold tracking-wide drop-shadow-[0_2px_14px_rgba(246,198,103,0.38)]">
             Дашенька 🌿
           </h1>
-          <span class="text-[11px] text-sageMuted/85 group-active:text-fairyAmber transition-colors">
-            нажми на имя, солнышко ☀️
+          <span class="text-[11px] text-sageMuted/80 group-active:text-fairyAmber transition-colors">
+            нажми на имя — оно переберёт все 9 нежных обращений ✨
           </span>
         </button>
-        <p class="text-xs sm:text-[13px] text-sageMuted leading-relaxed max-w-sm mx-auto pt-1">
-          За окном шум дождя, ночной туман и тёмный лес, а внутри — свет гирлянд, мягкий плед и всё моё тепло для тебя
-        </p>
       </div>
-    </section>
 
-    <!-- УЮТНЫЙ ВСТРОЕННЫЙ АУДИОПЛЕЕР ДЛЯ ФАЙЛА music.m4a -->
-    <section class="reveal-block in-view space-y-2" aria-label="Музыкальный плеер комнаты">
-      <div class="room-card rounded-3xl p-4 space-y-3 border-fairyGold/25">
-        <!-- Скрытый тег аудио с зацикливанием и предзагрузкой метаданных -->
-        <audio id="roomAudio" src="music.m4a" loop preload="metadata"></audio>
+      <p class="text-sm sm:text-[15px] text-creamText/85 max-w-md mx-auto leading-relaxed">
+        За панорамным окном шумит ночной дождь и стелется туман над лесом, а здесь внутри горит тёплая гирлянда, которая всегда ждёт тебя.
+      </p>
 
-        <div class="flex items-center justify-between gap-3">
-          <!-- Иконка ночной мелодии -->
-          <div id="musicBadgeIcon"
-            class="w-11 h-11 rounded-2xl bg-forestMid/70 border border-fairyGold/30 flex items-center justify-center text-xl shrink-0 transition-all">
-            🎵
-          </div>
+      <!-- УЮТНЫЙ ВСТРОЕННЫЙ АУДИОПЛЕЕР ДЛЯ ФАЙЛА 'music.m4a' -->
+      <div id="roomMusicCard" class="room-card rounded-2xl p-3.5 sm:p-4 text-left max-w-md mx-auto border-fairyGold/25 space-y-2.5">
+        <audio id="roomAudio" src="music.m4a" preload="metadata" loop playsinline></audio>
 
-          <!-- Заголовок, подпись и живой индикатор состояния -->
+        <div class="flex items-center gap-3">
+          <!-- Кнопка Play / Pause -->
+          <button id="musicPlayBtn" type="button" aria-label="Включить или поставить на паузу музыку"
+            class="w-11 h-11 rounded-full bg-gradient-to-br from-[#e2ab45] to-[#b57d24] text-nightWall flex items-center justify-center shrink-0 shadow-[0_6px_18px_rgba(246,198,103,0.35)] active:scale-95 transition-transform focus:outline-none">
+            <span id="musicPlayIcon" class="text-base font-bold leading-none pl-0.5">▶</span>
+          </button>
+
+          <!-- Название трека и подпись -->
           <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="font-hand text-2xl font-bold text-fairyGold leading-none truncate">
+            <div class="flex items-center gap-1.5">
+              <span id="musicBadgeIcon" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-fairyGold/15 text-xs text-fairyAmber">🎵</span>
+              <p class="text-sm font-bold text-creamText truncate">
                 Мелодия нашей комнаты
-              </h2>
-              <span id="musicStatusBadge"
-                class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-sageMuted shrink-0">
-                Готова
-              </span>
+              </p>
             </div>
-            <p class="text-[11px] sm:text-xs text-sageMuted truncate mt-0.5">
+            <p class="text-[11px] text-sageMuted truncate">
               Для Даши — в тишине и дожде
             </p>
           </div>
 
-          <!-- Кнопка воспроизведения / паузы -->
-          <button id="musicPlayBtn" type="button" aria-label="Воспроизвести или поставить на паузу"
-            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#e0a83e] to-fairyGold text-nightWall font-bold text-lg shadow-[0_8px_20px_-6px_rgba(246,198,103,0.45)] active:scale-95 transition-transform flex items-center justify-center shrink-0">
-            <span id="musicPlayIcon" class="leading-none pl-0.5">▶</span>
+          <!-- Кнопка зацикливания (Loop) -->
+          <button id="musicLoopBtn" type="button" aria-label="Переключить повтор трека" title="Повтор мелодии"
+            class="w-8 h-8 rounded-full bg-fairyGold/20 border border-fairyGold/40 text-fairyAmber flex items-center justify-center text-xs shrink-0 active:scale-95 transition-all focus:outline-none">
+            🔁
           </button>
+
+          <!-- Статус воспроизведения -->
+          <span id="musicStatusBadge"
+            class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/15 text-fairyAmber shrink-0">
+            Готова
+          </span>
         </div>
 
-        <!-- Шкала прогресса и тайминги трека -->
-        <div class="space-y-1 pt-0.5">
+        <!-- Полоса прогресса и время -->
+        <div class="space-y-1">
           <input id="musicSeekBar" type="range" min="0" max="100" value="0" step="0.1"
             aria-label="Перемотка мелодии" class="room-scrubber" />
-          <div class="flex items-center justify-between text-[11px] text-sageMuted tabular-nums">
+          <div class="flex items-center justify-between text-[10.5px] text-sageMuted tabular-nums">
             <span id="musicCurrentTime">0:00</span>
-            <span class="text-[10px] text-fairyAmber/80">🔁 повтор включён</span>
-            <span id="musicDurationTime">0:00</span>
+            <span id="musicDurationTime">--:--</span>
           </div>
         </div>
 
-        <!-- Понятная подсказка/статус загрузки или блокировки автозапуска -->
-        <p id="musicHintText" class="text-[11px] text-sageMuted/90 leading-snug">
+        <!-- Мягкая подсказка при блокировке автозапуска или отсутствии файла -->
+        <p id="musicHintText" class="text-[11px] text-sageMuted/90 leading-snug text-center">
           Нажми ▶, чтобы включить мелодию в нашей дождливой комнате.
         </p>
       </div>
     </section>
 
-    <!-- 2. ИЛЛЮСТРАЦИЯ НОЧНОЙ КОМНАТЫ: ПАНОРАМНОЕ ОКНО В ДОЖДЛИВЫЙ ТУМАННЫЙ ЛЕС, КАПЛИ НА СТЕКЛЕ, СТОЛ С НОУТБУКОМ И ТЁМНО-ЗЕЛЁНАЯ КРОВАТЬ -->
-    <section class="reveal-block in-view">
-      <div class="rounded-3xl overflow-hidden border border-fairyGold/30 shadow-[0_18px_42px_-10px_rgba(0,0,0,0.85)] bg-nightDeep">
-        <svg class="w-full h-auto block" viewBox="0 0 400 255" xmlns="http://www.w3.org/2000/svg">
+    <!-- 2. ИЛЛЮСТРАЦИЯ НОЧНОЙ КОМНАТЫ: ПАНОРАМНОЕ ОКНО В ДОЖДЛИВЫЙ ТУМАННЫЙ ЛЕС, КАПЛИ НА СТЕКЛЕ, СТОЛ С НОУТБУКОМ И НАСТОЛЬНОЙ ЛАМПОЙ -->
+    <section class="reveal-block in-view space-y-2">
+      <div id="roomIllustrationWrap" class="rounded-3xl overflow-hidden border border-fairyGold/30 shadow-[0_18px_42px_-10px_rgba(0,0,0,0.85)] bg-nightDeep relative">
+        <svg id="cozyRoomSvg" class="w-full h-auto block select-none" viewBox="0 0 400 255" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <!-- Глубокое ночное небо и туман за окном -->
             <linearGradient id="nightMistSky" x1="0" y1="0" x2="0" y2="1">
@@ -480,6 +681,31 @@
               <stop offset="0%" stop-color="#ffd98e" stop-opacity="0.35" />
               <stop offset="100%" stop-color="#ffd98e" stop-opacity="0" />
             </radialGradient>
+            <!-- Локальный ореол настольной лампы (строго вокруг неё, без засвета всей комнаты) -->
+            <radialGradient id="deskLampHalo" cx="50%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#ffdfa0" stop-opacity="0.62" />
+              <stop offset="42%" stop-color="#f6c667" stop-opacity="0.26" />
+              <stop offset="75%" stop-color="#e39d3b" stop-opacity="0.07" />
+              <stop offset="100%" stop-color="#f6c667" stop-opacity="0" />
+            </radialGradient>
+            <!-- Конус тёплого света из-под абажура на стол и ближайшие предметы -->
+            <linearGradient id="deskLampConeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe7b3" stop-opacity="0.58" />
+              <stop offset="55%" stop-color="#f6c667" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#f6c667" stop-opacity="0" />
+            </linearGradient>
+            <!-- Пятно тёплого света на столе под лампой -->
+            <radialGradient id="deskTablePoolGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe4ad" stop-opacity="0.65" />
+              <stop offset="55%" stop-color="#f6c667" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#f6c667" stop-opacity="0" />
+            </radialGradient>
+            <!-- Тёплая подсветка абажура изнутри -->
+            <linearGradient id="lampShadeLitGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#fff0c4" />
+              <stop offset="55%" stop-color="#f6c667" />
+              <stop offset="100%" stop-color="#c9862b" />
+            </linearGradient>
             <!-- Тёмное уютное дерево мебели и пола -->
             <linearGradient id="darkWoodGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#473424" />
@@ -499,84 +725,68 @@
           <g transform="translate(14, 34)">
             <rect x="0" y="0" width="42" height="54" rx="4" fill="#15221b" stroke="#473424" stroke-width="2" />
             <circle cx="21" cy="20" r="8" fill="#f6c667" opacity="0.65" />
-            <path d="M12,42 Q21,28 30,42" fill="none" stroke="#497d5d" stroke-width="2" stroke-linecap="round" />
-            <path d="M21,42 L21,24" stroke="#497d5d" stroke-width="1.8" />
+            <path d="M8,44 Q21,28 34,44 Z" fill="#234d34" />
+            <path d="M14,44 Q24,33 36,44 Z" fill="#1a3826" />
           </g>
 
-          <!-- Навесная тёмно-деревянная полка справа от окна -->
-          <g transform="translate(338, 48)">
-            <rect x="0" y="26" width="52" height="6" rx="2" fill="#3a2b1e" />
-            <!-- Горшочек с растением на полке -->
-            <polygon points="12,14 26,14 24,26 14,26" fill="#6e4433" />
-            <path d="M19,14 C12,6 8,10 15,14 Z" fill="#264d36" />
-            <path d="M19,14 C26,5 31,10 23,14 Z" fill="#386b4c" />
-            <path d="M19,14 C18,3 22,3 20,14 Z" fill="#1c3b29" />
-            <!-- Стопка книг -->
-            <rect x="31" y="21" width="16" height="5" rx="1" fill="#1e3d2b" />
-            <rect x="32" y="16" width="14" height="5" rx="1" fill="#9c6f2e" />
-          </g>
+          <!-- ПАНОРАМНОЕ ОКНО С НОЧНЫМ ТУМАННЫМ ЛЕСОМ, ДОЖДЁМ, СНЕГОПАДОМ И СУГРОБАМИ -->
+          <g transform="translate(68, 18)">
+            <rect x="0" y="0" width="260" height="154" rx="6" fill="url(#nightMistSky)" />
 
-          <!-- БОЛЬШОЕ ПАНОРАМНОЕ ОКНО (НОЧЬ, ТУМАННЫЙ ЛЕС И ДОЖДЬ ЗА СТЕКЛОМ) -->
-          <g clip-path="url(#windowGlassClip)">
-            <g transform="translate(68, 18)">
-              <!-- Ночное небо и туман за стеклом -->
-              <rect x="0" y="0" width="260" height="154" fill="url(#nightMistSky)" />
+            <g clip-path="url(#windowGlassClip)" transform="translate(-68, -18)">
+              <!-- Силуэты ночного леса и тумана за стеклом -->
+              <g transform="translate(68, 18)">
+                <ellipse class="window-mist" cx="130" cy="112" rx="145" ry="26" fill="#497d5d" opacity="0.22" />
+                <path d="M0,154 L0,118 L18,92 L34,116 L50,86 L70,118 L92,82 L112,115 L134,88 L156,118 L178,84 L200,116 L222,90 L242,118 L260,96 L260,154 Z" fill="#0d1e15" />
+                <path d="M0,154 L0,130 L24,106 L44,128 L66,100 L88,128 L112,102 L136,128 L160,98 L184,128 L208,104 L232,128 L260,108 L260,154 Z" fill="#132b1e" />
 
-              <!-- Бледная луна в ночной дымке -->
-              <circle cx="214" cy="34" r="14" fill="#dce8e0" opacity="0.14" />
-              <circle cx="214" cy="34" r="9" fill="#eef5f0" opacity="0.22" />
+                <!-- Косой ночной дождь за стеклом -->
+                <g stroke="#b8d4c6" stroke-width="1.1" stroke-linecap="round" opacity="0.5">
+                  <line class="rain-streak" style="animation-duration: 1.5s; animation-delay: 0.1s;" x1="30" y1="0" x2="26" y2="16" />
+                  <line class="rain-streak" style="animation-duration: 1.8s; animation-delay: 0.6s;" x1="78" y1="0" x2="74" y2="18" />
+                  <line class="rain-streak" style="animation-duration: 1.4s; animation-delay: 0.3s;" x1="126" y1="0" x2="122" y2="16" />
+                  <line class="rain-streak" style="animation-duration: 1.7s; animation-delay: 0.9s;" x1="176" y1="0" x2="172" y2="18" />
+                  <line class="rain-streak" style="animation-duration: 1.6s; animation-delay: 0.2s;" x1="224" y1="0" x2="220" y2="16" />
+                </g>
 
-              <!-- Дальний слой ночных елей в густом тумане -->
-              <g fill="#192e22" opacity="0.8">
-                <polygon points="25,145 45,55 65,145" />
-                <polygon points="55,145 78,42 101,145" />
-                <polygon points="95,145 115,60 135,145" />
-                <polygon points="130,145 155,38 180,145" />
-                <polygon points="172,145 195,52 218,145" />
-                <polygon points="208,145 232,45 256,145" />
+                <!-- Мягкий новогодний снегопад за стеклом -->
+                <g id="windowSnowLayer" fill="#f3f7f4">
+                  <circle class="window-snow" style="animation-duration: 5.2s; animation-delay: 0.1s;" cx="18" cy="0" r="2.2" opacity="0.9" />
+                  <circle class="window-snow" style="animation-duration: 6.4s; animation-delay: 1.2s;" cx="44" cy="0" r="1.6" opacity="0.75" />
+                  <circle class="window-snow" style="animation-duration: 4.9s; animation-delay: 0.4s;" cx="72" cy="0" r="2.5" opacity="0.95" />
+                  <circle class="window-snow" style="animation-duration: 7.0s; animation-delay: 2.0s;" cx="98" cy="0" r="1.5" opacity="0.7" />
+                  <circle class="window-snow" style="animation-duration: 5.6s; animation-delay: 0.8s;" cx="124" cy="0" r="2.3" opacity="0.9" />
+                  <circle class="window-snow" style="animation-duration: 6.1s; animation-delay: 1.6s;" cx="152" cy="0" r="1.8" opacity="0.82" />
+                  <circle class="window-snow" style="animation-duration: 4.7s; animation-delay: 0.3s;" cx="178" cy="0" r="2.6" opacity="0.92" />
+                  <circle class="window-snow" style="animation-duration: 6.8s; animation-delay: 2.4s;" cx="204" cy="0" r="1.7" opacity="0.78" />
+                  <circle class="window-snow" style="animation-duration: 5.4s; animation-delay: 1.0s;" cx="228" cy="0" r="2.4" opacity="0.9" />
+                  <circle class="window-snow" style="animation-duration: 6.3s; animation-delay: 0.6s;" cx="248" cy="0" r="1.6" opacity="0.75" />
+                  <circle class="window-snow" style="animation-duration: 7.5s; animation-delay: 2.9s;" cx="32" cy="0" r="1.9" opacity="0.85" />
+                  <circle class="window-snow" style="animation-duration: 5.9s; animation-delay: 1.8s;" cx="86" cy="0" r="2.1" opacity="0.88" />
+                  <circle class="window-snow" style="animation-duration: 6.6s; animation-delay: 0.2s;" cx="138" cy="0" r="2.0" opacity="0.86" />
+                  <circle class="window-snow" style="animation-duration: 5.1s; animation-delay: 2.2s;" cx="190" cy="0" r="2.2" opacity="0.9" />
+                </g>
+
+                <!-- Морозные узоры в углах стекла -->
+                <g class="window-frost" fill="none" stroke="#e4efe9" stroke-width="1.3" stroke-linecap="round">
+                  <path d="M2,34 Q18,22 34,4 M4,20 Q12,14 22,2 M14,30 L18,20 M24,18 L30,10" />
+                  <path d="M258,34 Q242,22 226,4 M256,20 Q248,14 238,2 M246,30 L242,20 M236,18 L230,10" />
+                  <path d="M2,126 Q18,136 34,152 M4,138 Q12,142 20,152" />
+                  <path d="M258,126 Q242,136 226,152 M256,138 Q248,142 240,152" />
+                </g>
+
+                <!-- Сугробчики вдоль нижнего края окна -->
+                <path d="M0,154 L0,145 Q24,139 48,145 Q84,136 122,146 Q160,137 198,146 Q230,139 260,145 L260,154 Z" fill="#dce8e2" opacity="0.85" />
+                <path d="M0,154 L0,149 Q34,144 68,149 Q115,143 160,149 Q210,143 260,149 L260,154 Z" fill="#eef5f1" opacity="0.92" />
+
+                <!-- Золотое и рубиновое новогоднее боке за окном -->
+                <g opacity="0.28">
+                  <circle cx="54" cy="24" r="7" fill="#ffd98e" />
+                  <circle cx="118" cy="40" r="5" fill="#ff9e9e" />
+                  <circle cx="152" cy="30" r="8" fill="#f6c667" />
+                  <circle cx="226" cy="22" r="6.5" fill="#fff0be" />
+                </g>
               </g>
-
-              <!-- Полоса густого ночного тумана -->
-              <ellipse class="window-mist" cx="130" cy="108" rx="135" ry="24" fill="#9bb5a6" opacity="0.25" />
-
-              <!-- Ближний тёмный силуэт хвойного леса -->
-              <g fill="#0c1a12">
-                <polygon points="5,152 28,74 51,152" />
-                <polygon points="42,152 68,64 94,152" />
-                <polygon points="88,152 110,82 132,152" />
-                <polygon points="124,152 152,60 180,152" />
-                <polygon points="170,152 196,76 222,152" />
-                <polygon points="212,152 238,68 260,152" />
-              </g>
-
-              <!-- Нижний туман у земли -->
-              <rect x="0" y="126" width="260" height="28" fill="#8fa899" opacity="0.22" />
-
-              <!-- Анимированные струи косого дождя за окном -->
-              <g stroke="#b8d4c8" stroke-width="1" stroke-linecap="round">
-                <line class="rain-streak" style="animation-duration: 0.85s; animation-delay: 0.1s;" x1="30" y1="0" x2="24" y2="18" />
-                <line class="rain-streak" style="animation-duration: 0.72s; animation-delay: 0.4s;" x1="65" y1="0" x2="59" y2="16" />
-                <line class="rain-streak" style="animation-duration: 0.9s; animation-delay: 0.2s;" x1="102" y1="0" x2="96" y2="20" />
-                <line class="rain-streak" style="animation-duration: 0.78s; animation-delay: 0.6s;" x1="140" y1="0" x2="134" y2="16" />
-                <line class="rain-streak" style="animation-duration: 0.88s; animation-delay: 0.3s;" x1="178" y1="0" x2="172" y2="18" />
-                <line class="rain-streak" style="animation-duration: 0.75s; animation-delay: 0.5s;" x1="215" y1="0" x2="209" y2="15" />
-                <line class="rain-streak" style="animation-duration: 0.82s; animation-delay: 0.15s;" x1="245" y1="0" x2="239" y2="18" />
-                <line class="rain-streak" style="animation-duration: 0.92s; animation-delay: 0.7s;" x1="48" y1="0" x2="42" y2="17" />
-                <line class="rain-streak" style="animation-duration: 0.8s; animation-delay: 0.35s;" x1="120" y1="0" x2="114" y2="19" />
-                <line class="rain-streak" style="animation-duration: 0.76s; animation-delay: 0.55s;" x1="196" y1="0" x2="190" y2="16" />
-              </g>
-
-              <!-- Стекающие капельки дождя на самом стекле -->
-              <g fill="#d5ebe0" opacity="0.6">
-                <circle class="glass-drop" style="animation-delay: 0.4s;" cx="42" cy="36" r="1.4" />
-                <circle class="glass-drop" style="animation-delay: 2.1s;" cx="118" cy="52" r="1.3" />
-                <circle class="glass-drop" style="animation-delay: 1.2s;" cx="195" cy="40" r="1.5" />
-                <circle class="glass-drop" style="animation-delay: 3.4s;" cx="232" cy="68" r="1.2" />
-              </g>
-
-              <!-- Тёплый отблеск гирлянды на оконном стекле -->
-              <circle cx="96" cy="22" r="24" fill="#f6c667" opacity="0.14" />
-              <circle cx="198" cy="22" r="24" fill="#f6c667" opacity="0.14" />
             </g>
           </g>
 
@@ -586,37 +796,122 @@
             <line x1="87" y1="0" x2="87" y2="154" stroke="#26332c" stroke-width="4.5" />
             <line x1="174" y1="0" x2="174" y2="154" stroke="#26332c" stroke-width="4.5" />
             <rect x="-2" y="-2" width="264" height="158" rx="7" fill="none" stroke="#473424" stroke-width="3" />
+            <!-- Тёплый отблик лампы на правой части рамы -->
+            <line class="lamp-light-layer" x1="258" y1="88" x2="258" y2="152" stroke="#ffd98e" stroke-width="2" opacity="0.45" />
           </g>
 
-          <!-- Приглушённые ночные шторы по бокам окна и гирлянда на карнизе -->
+          <!-- Ночные шторы по бокам окна и карниз -->
           <path d="M58,14 L78,14 L72,175 L54,175 Z" fill="#18261e" stroke="#25382d" stroke-width="1" />
           <path d="M318,14 L338,14 L342,175 L324,175 Z" fill="#18261e" stroke="#25382d" stroke-width="1" />
           <line x1="52" y1="13" x2="344" y2="13" stroke="#3a2b1e" stroke-width="3.5" stroke-linecap="round" />
 
-          <!-- Огоньки гирлянды на окне (ярко горят в ночи) -->
-          <g class="bulb-1">
-            <circle cx="96" cy="22" r="10" fill="#f6c667" opacity="0.32" />
+          <!-- Двойная новогодняя гирлянда на карнизе окна -->
+          <path d="M64,14 Q112,38 160,16 Q210,40 260,16 Q300,36 334,14" fill="none" stroke="#3a2b1e" stroke-width="1.3" opacity="0.85" />
+          <g class="festive-bulb-a">
+            <circle cx="96" cy="22" r="12" fill="#f6c667" opacity="0.38" />
             <circle cx="96" cy="22" r="4.5" fill="#ffd98e" />
           </g>
-          <g class="bulb-2">
-            <circle cx="145" cy="28" r="10" fill="#f6c667" opacity="0.32" />
-            <circle cx="145" cy="28" r="4.5" fill="#ffd98e" />
+          <g class="festive-bulb-c">
+            <circle cx="120" cy="25" r="8" fill="#fff0be" opacity="0.32" />
+            <circle cx="120" cy="25" r="3.0" fill="#fff6d6" />
           </g>
-          <g class="bulb-3">
-            <circle cx="198" cy="22" r="10" fill="#f6c667" opacity="0.32" />
-            <circle cx="198" cy="22" r="4.5" fill="#ffd98e" />
+          <g class="festive-bulb-b">
+            <circle cx="145" cy="28" r="12" fill="#fff0be" opacity="0.38" />
+            <circle cx="145" cy="28" r="4.5" fill="#fff6d6" />
           </g>
-          <g class="bulb-1">
-            <circle cx="250" cy="28" r="10" fill="#f6c667" opacity="0.32" />
+          <g class="festive-bulb-a">
+            <circle cx="172" cy="25" r="8" fill="#f6c667" opacity="0.32" />
+            <circle cx="172" cy="25" r="3.0" fill="#ffd98e" />
+          </g>
+          <g class="festive-bulb-c">
+            <circle cx="198" cy="22" r="12" fill="#d96b6b" opacity="0.32" />
+            <circle cx="198" cy="22" r="4.4" fill="#ff9e9e" />
+          </g>
+          <g class="festive-bulb-b">
+            <circle cx="224" cy="25" r="8" fill="#fff0be" opacity="0.32" />
+            <circle cx="224" cy="25" r="3.0" fill="#fff6d6" />
+          </g>
+          <g class="festive-bulb-a">
+            <circle cx="250" cy="28" r="12" fill="#f6c667" opacity="0.38" />
             <circle cx="250" cy="28" r="4.5" fill="#ffd98e" />
           </g>
-          <g class="bulb-2">
-            <circle cx="300" cy="22" r="10" fill="#f6c667" opacity="0.32" />
-            <circle cx="300" cy="22" r="4.5" fill="#ffd98e" />
+          <g class="festive-bulb-c">
+            <circle cx="275" cy="25" r="8" fill="#f6c667" opacity="0.32" />
+            <circle cx="275" cy="25" r="3.0" fill="#ffd98e" />
+          </g>
+          <g class="festive-bulb-b">
+            <circle cx="300" cy="22" r="12" fill="#fff0be" opacity="0.38" />
+            <circle cx="300" cy="22" r="4.5" fill="#fff6d6" />
           </g>
 
-          <!-- Тёмно-деревянный подоконник -->
+          <!-- Еловые ветки с шариками в верхних углах карниза -->
+          <g>
+            <path d="M58,13 Q78,24 98,16 Q82,30 62,24 Z" fill="#1b432b" />
+            <path d="M338,13 Q318,24 298,16 Q314,30 334,24 Z" fill="#1b432b" />
+            <circle cx="78" cy="26" r="3.4" fill="#c94a4a" />
+            <circle cx="78" cy="25" r="1" fill="#ffd2d2" opacity="0.7" />
+            <circle cx="318" cy="26" r="3.4" fill="#e5b34c" />
+            <circle cx="318" cy="25" r="1" fill="#fff4d1" opacity="0.8" />
+          </g>
+
+          <!-- Тёмно-деревянный подоконник (y=172) -->
           <rect x="56" y="172" width="284" height="8" rx="3" fill="#3a2b1e" stroke="#241a12" stroke-width="1.2" />
+
+          <!-- Комнатное растение на подоконнике слева (основание ровно на y=172) -->
+          <g transform="translate(80, 146)">
+            <polygon points="4,15 18,15 16,26 6,26" fill="#6e4433" />
+            <path d="M11,15 C4,8 2,13 8,15 Z" fill="#285239" />
+            <path d="M11,15 C18,7 21,12 14,15 Z" fill="#386b4c" />
+            <path d="M11,15 C9,5 13,5 11,15 Z" fill="#1e3d2b" />
+          </g>
+
+          <!-- Пышная наряженная новогодняя ёлка с подарками на подоконнике (основание ровно на y=172) -->
+          <g transform="translate(106, 98)">
+            <!-- Мягкий тёплый ореол вокруг ёлки -->
+            <ellipse cx="28" cy="44" rx="30" ry="34" fill="#f6c667" opacity="0.1" />
+            <!-- Ствол -->
+            <rect x="24" y="64" width="8" height="10" rx="1" fill="#4a321d" />
+            <!-- Ярусы густой тёмной хвои -->
+            <polygon points="28,36 2,66 54,66" fill="#143321" />
+            <polygon points="28,24 6,50 50,50" fill="#1b452c" />
+            <polygon points="28,13 11,35 45,35" fill="#235738" />
+            <polygon points="28,4 16,21 40,21" fill="#2d6e47" />
+            <!-- Золотистая мишура-гирлянда -->
+            <path d="M17,19 Q28,26 39,19" fill="none" stroke="#f6c667" stroke-width="1.2" opacity="0.65" />
+            <path d="M11,34 Q28,43 45,34" fill="none" stroke="#f6c667" stroke-width="1.3" opacity="0.65" />
+            <path d="M6,50 Q28,60 50,50" fill="none" stroke="#f6c667" stroke-width="1.4" opacity="0.65" />
+            <!-- Новогодние шарики -->
+            <circle cx="22" cy="18" r="2.2" fill="#d95b5b" />
+            <circle cx="34" cy="28" r="2.5" fill="#f6c667" />
+            <circle cx="19" cy="33" r="2.3" fill="#fff0be" />
+            <circle cx="39" cy="43" r="2.6" fill="#d95b5b" />
+            <circle cx="15" cy="46" r="2.5" fill="#f6c667" />
+            <circle cx="29" cy="52" r="2.4" fill="#fff0be" />
+            <circle cx="44" cy="59" r="2.7" fill="#f6c667" />
+            <circle cx="12" cy="60" r="2.6" fill="#d95b5b" />
+            <!-- Мерцающие огоньки -->
+            <circle class="festive-bulb-a" cx="28" cy="14" r="1.8" fill="#fff6d6" />
+            <circle class="festive-bulb-b" cx="24" cy="27" r="1.9" fill="#ffd98e" />
+            <circle class="festive-bulb-c" cx="35" cy="35" r="1.9" fill="#ff9e9e" />
+            <circle class="festive-bulb-a" cx="18" cy="41" r="2.0" fill="#fff6d6" />
+            <circle class="festive-bulb-b" cx="34" cy="49" r="2.0" fill="#ffd98e" />
+            <circle class="festive-bulb-c" cx="22" cy="58" r="2.0" fill="#ff9e9e" />
+            <circle class="festive-bulb-a" cx="40" cy="60" r="1.9" fill="#fff6d6" />
+            <!-- Сияющая золотая звезда на верхушке -->
+            <circle class="star-halo" cx="28" cy="2" r="8" fill="#f6c667" opacity="0.38" />
+            <polygon points="28,-4 29.8,0 34,0.4 30.8,3.2 31.8,7.2 28,5 24.2,7.2 25.2,3.2 22,0.4 26.2,0" fill="#fff0be" />
+            <!-- Маленькие подарочные коробки под ёлкой (ровно на y=74 -> 172) -->
+            <g transform="translate(8, 63)">
+              <rect x="0" y="2" width="11" height="9" rx="1.2" fill="#8f3434" />
+              <rect x="4.6" y="2" width="1.8" height="9" fill="#f6c667" />
+              <rect x="0" y="5.6" width="11" height="1.6" fill="#f6c667" />
+            </g>
+            <g transform="translate(38, 65)">
+              <rect x="0" y="1" width="10" height="8" rx="1.2" fill="#234d34" />
+              <rect x="4.2" y="1" width="1.6" height="8" fill="#ffd98e" />
+              <rect x="0" y="4.2" width="10" height="1.5" fill="#ffd98e" />
+            </g>
+          </g>
 
           <!-- КРОВАТЬ У ОКНА (СЛЕВА) С ТЁМНО-ЗЕЛЁНЫМ ПОСТЕЛЬНЫМ БЕЛЬЁМ И ИГРУШКАМИ -->
           <g transform="translate(12, 152)">
@@ -638,41 +933,150 @@
             <rect x="154" y="56" width="10" height="34" rx="3" fill="#291d14" />
           </g>
 
-          <!-- ДЕРЕВЯННЫЙ РАБОЧИЙ СТОЛ С СВЕТЯЩИМСЯ НОУТБУКОМ И РАСТЕНИЯМИ (СПРАВА У ОКНА) -->
-          <g transform="translate(216, 146)">
-            <!-- Растение с крупными листьями в горшке на столе -->
-            <g transform="translate(106, 2)">
-              <polygon points="8,24 24,24 21,38 11,38" fill="#6e4433" />
-              <ellipse cx="10" cy="16" rx="7" ry="11" transform="rotate(-25 10 16)" fill="#1d3d2a" />
-              <ellipse cx="22" cy="15" rx="7" ry="11" transform="rotate(25 22 15)" fill="#2d593e" />
-              <ellipse cx="16" cy="11" rx="6" ry="11" fill="#244a33" />
+          <!-- ДЕРЕВЯННЫЙ РАБОЧИЙ СТОЛ С НОУТБУКОМ, КНИГОЙ, КРУЖКОЙ И НАСТОЛЬНОЙ ЛАМПОЙ (СПРАВА) -->
+          <g transform="translate(204, 146)">
+
+            <!-- СЛОЙ ЛОКАЛЬНОГО СВЕТА ВОКРУГ ЛАМПЫ (появляется только при включении лампы) -->
+            <g class="lamp-light-layer">
+              <!-- Ограниченный локальный ореол вокруг абажура -->
+              <circle cx="132" cy="10" r="56" fill="url(#deskLampHalo)" />
+              <!-- Конус тёплого света из-под абажура на правый край стола -->
+              <polygon points="116,18 148,18 164,41 84,41" fill="url(#deskLampConeGrad)" />
+              <!-- Мягкий тёплый круг света на столешнице прямо под лампой -->
+              <ellipse cx="122" cy="40" rx="44" ry="7" fill="url(#deskTablePoolGrad)" />
             </g>
 
-            <!-- Мягкое свечение от экрана ноутбука -->
-            <circle cx="61" cy="25" r="32" fill="url(#laptopScreenGlow)" />
-
             <!-- Открытый ноутбук на столе -->
-            <g transform="translate(34, 14)">
+            <g transform="translate(24, 14)">
+              <circle cx="27" cy="13" r="28" fill="url(#laptopScreenGlow)" />
               <rect x="4" y="0" width="46" height="26" rx="3" fill="#1a211e" />
               <rect x="7" y="3" width="40" height="20" rx="1.5" fill="#233b2e" />
               <!-- Тёплое золотое сердечко на экране ноутбука -->
               <path d="M27,16 C27,16 21,12 21,9 C21,7.3 22.4,6 24,6 C25.2,6 26.3,6.7 27,7.7 C27.7,6.7 28.8,6 30,6 C31.6,6 33,7.3 33,9 C33,12 27,16 27,16 Z" fill="#f6c667" />
               <rect x="0" y="26" width="54" height="3.5" rx="1.5" fill="#46524c" />
+              <!-- Тёплый блик на правом ребре корпуса ноутбука, когда горит лампа -->
+              <line class="lamp-light-layer" x1="50" y1="1" x2="50" y2="25" stroke="#ffd98e" stroke-width="1.3" opacity="0.7" />
             </g>
 
-            <!-- Тёплая кружка -->
-            <rect x="14" y="31" width="10" height="9" rx="2" fill="#c79544" />
+            <!-- Закрытый блокнот / книга на столе слева от лампы -->
+            <g transform="translate(83, 33)">
+              <rect x="0" y="2" width="22" height="5" rx="1.5" fill="#283d31" stroke="#18261e" stroke-width="0.8" />
+              <rect x="1" y="3.5" width="19" height="2" rx="0.8" fill="#d6cbb8" opacity="0.75" />
+              <!-- Закладка и тёплый блик от лампы -->
+              <line x1="15" y1="2" x2="15" y2="7" stroke="#c9862b" stroke-width="1.4" />
+              <line class="lamp-light-layer" x1="1" y1="2" x2="21" y2="2" stroke="#ffe4ad" stroke-width="1.2" opacity="0.8" />
+            </g>
+
+            <!-- Тёплая кружка рядом с лампой -->
+            <g transform="translate(107, 30)">
+              <rect x="0" y="1" width="9" height="9" rx="2" fill="#7d5332" />
+              <path d="M9,3 Q12,3 12,5.5 Q12,8 9,8" fill="none" stroke="#7d5332" stroke-width="1.5" />
+              <!-- Блик на правом боку кружки от лампы -->
+              <rect class="lamp-light-layer" x="5.5" y="1.5" width="3" height="8" rx="1" fill="#ffd98e" opacity="0.55" />
+            </g>
+
+            <!-- ИНТЕРАКТИВНАЯ ОБЪЁМНАЯ НАСТОЛЬНАЯ ЛАМПА (ЧАСТЬ ИНТЕРЬЕРА НА ПРАВОМ КРАЮ СТОЛА) -->
+            <g id="deskLampInteractive" role="button" tabindex="0" aria-label="Настольная лампа в комнате — нажми, чтобы включить или выключить тёплый свет">
+              <!-- Невидимая удобная зона нажатия для пальца -->
+              <rect x="108" y="-14" width="48" height="56" rx="10" fill="transparent" />
+
+              <!-- Шнур лампы, уходящий за край стола -->
+              <path d="M138,39 Q149,40 151,54 Q152,65 147,76" fill="none" stroke="#171310" stroke-width="1.7" stroke-linecap="round" />
+
+              <!-- Тяжёлое тёмно-деревянное / латунное основание -->
+              <ellipse cx="132" cy="39" rx="11" ry="2.6" fill="#2b1e14" stroke="#4a3523" stroke-width="0.9" />
+              <path d="M124,39 Q132,33.5 140,39 Z" fill="#5e4329" />
+              <ellipse cx="132" cy="36.2" rx="4.2" ry="1.4" fill="#9c733e" />
+
+              <!-- Изящная латунная стойка-ножка -->
+              <rect x="130.6" y="16" width="2.8" height="20.5" rx="1.2" fill="#8f6836" />
+              <!-- Блик на стойке при включении -->
+              <line class="lamp-light-layer" x1="131.4" y1="17" x2="131.4" y2="36" stroke="#ffe4ad" stroke-width="1" />
+
+              <!-- Тёплое внутреннее свечение под кромкой абажура -->
+              <ellipse class="lamp-light-layer" cx="132" cy="18" rx="15.5" ry="3.2" fill="#fff2cc" />
+
+              <!-- Тонкая цепочка-выключатель сбоку абажура -->
+              <g id="lampPullChain">
+                <line x1="137.5" y1="16" x2="137.5" y2="26.5" stroke="#b89254" stroke-width="1.1" stroke-dasharray="1.5 1.2" />
+                <circle cx="137.5" cy="27.5" r="1.7" fill="#d9ab5b" />
+              </g>
+
+              <!-- Конусный тканевый абажур -->
+              <polygon id="lampShadeFill"
+                points="121,-4 143,-4 149,18 115,18"
+                fill="#26332c"
+                stroke="#3c4d43"
+                stroke-width="1.2"
+                stroke-linejoin="round" />
+
+              <!-- Холодный ночной отблеск от окна на левом крае выключенного абажура -->
+              <line id="lampMoonRim" x1="121.5" y1="-3" x2="115.8" y2="17" stroke="#8fb3a2" stroke-width="1.2" opacity="0.45" />
+
+              <!-- Декоративная тёмно-латунная окантовка сверху и снизу абажура -->
+              <line x1="121" y1="-4" x2="143" y2="-4" stroke="#5e4329" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="115" y1="18" x2="149" y2="18" stroke="#5e4329" stroke-width="1.8" stroke-linecap="round" />
+            </g>
 
             <!-- Столешница и ножки -->
-            <rect x="0" y="40" width="152" height="8" rx="3" fill="url(#darkWoodGrad)" />
-            <rect x="10" y="48" width="8" height="48" fill="#291d14" />
-            <rect x="134" y="48" width="8" height="48" fill="#291d14" />
+            <rect x="0" y="40" width="164" height="8" rx="3" fill="url(#darkWoodGrad)" />
+            <!-- Локальный тёплый блик на кромке столешницы прямо под лампой -->
+            <rect class="lamp-light-layer" x="92" y="40" width="66" height="2.2" rx="1" fill="#ffd98e" opacity="0.55" />
+            <rect x="12" y="48" width="8" height="48" fill="#291d14" />
+            <rect x="144" y="48" width="8" height="48" fill="#291d14" />
           </g>
 
           <!-- Тёмный деревянный пол внизу иллюстрации -->
           <rect x="0" y="240" width="400" height="15" fill="#231a13" />
           <line x1="0" y1="240" x2="400" y2="240" stroke="#3a2b1e" stroke-width="2" />
         </svg>
+      </div>
+
+      <!-- Подпись-подсказка под столом с лампой + кнопка настройки синхронизации в реальном времени -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2">
+        <button id="lampSyncToggleBtn" type="button"
+          class="inline-flex items-center gap-1.5 text-[11px] text-sageMuted/75 hover:text-fairyAmber transition-colors focus:outline-none">
+          <span id="lampSyncDot" class="w-1.5 h-1.5 rounded-full bg-sageMuted/40"></span>
+          <span id="lampSyncStatusLabel">лампа на двоих · настроить</span>
+        </button>
+
+        <button id="lampCaptionBtn" type="button"
+          class="inline-flex items-center gap-1.5 text-[11px] text-sageMuted/80 hover:text-fairyAmber transition-colors focus:outline-none">
+          <span id="lampCaptionDot" class="w-1.5 h-1.5 rounded-full bg-sageMuted/50 transition-colors"></span>
+          <span id="lampCaptionText">нажми на настольную лампу, чтобы зажечь тёплый свет</span>
+        </button>
+      </div>
+
+      <!-- Аккуратная выдвижная панель синхронизации лампы между телефонами (Firebase Realtime Database) -->
+      <div id="lampSyncPanel" class="hidden room-card rounded-2xl p-3.5 space-y-2.5 text-xs border-fairyGold/25">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-fairyAmber">🕯️ Общая лампа в реальном времени</span>
+          <span id="lampWhoUpdated" class="text-[11px] text-sageMuted">локальный режим</span>
+        </div>
+
+        <p class="text-[11px] text-sageMuted leading-relaxed">
+          Вставь ссылку на свою базу <span class="text-creamText font-semibold">Firebase Realtime Database</span> — и когда один из вас нажмёт на лампу, у второго она сразу загорится или погаснет.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-who="Никита"
+            class="lamp-who-btn py-1.5 px-2.5 rounded-xl bg-fairyGold text-nightWall font-bold text-xs transition-all">
+            Я Никита 🌿
+          </button>
+          <button type="button" data-who="Даша"
+            class="lamp-who-btn py-1.5 px-2.5 rounded-xl bg-black/35 text-sageMuted border border-white/10 font-medium text-xs transition-all">
+            Я Даша 💛
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="firebaseUrlInput" type="url" placeholder="https://ваш-проект-default-rtdb.firebaseio.com"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-nightDeep/90 border border-fairyGold/25 text-creamText text-xs placeholder:text-sageMuted/50 focus:outline-none focus:border-fairyGold" />
+          <button id="saveFirebaseUrlBtn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-fairyGold text-nightWall font-bold text-xs shrink-0 active:scale-95 transition-transform">
+            Сохранить
+          </button>
+        </div>
       </div>
     </section>
 
@@ -999,14 +1403,23 @@
 
   <script>
     /**
+     * ГЛОБАЛЬНАЯ КОНСТАНТА ДЛЯ ОБЩЕЙ ЛАМПЫ (МОЖНО ВПИСАТЬ URL СЮДА ИЛИ ЧЕРЕЗ КНОПКУ НА САЙТЕ)
+     */
+    const FIREBASE_DB_URL = '';
+
+    /**
      * 0. АТМОСФЕРНЫЙ НОЧНОЙ ДОЖДЬ И ТУМАННЫЕ ОГОНЬКИ НА ФОНЕ (CANVAS)
      */
     (function initNightRainCanvas() {
       const canvas = document.getElementById('nightRainCanvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       let width = 0;
       let height = 0;
       let drops = [];
+      let flakes = [];
+      let snowEnabled = true;
 
       function resize() {
         width = canvas.width = window.innerWidth;
@@ -1020,6 +1433,18 @@
             len: 10 + Math.random() * 14,
             speed: 3.5 + Math.random() * 3.5,
             alpha: 0.08 + Math.random() * 0.14
+          });
+        }
+        const flakeCount = Math.min(48, Math.floor(width / 9));
+        flakes = [];
+        for (let i = 0; i < flakeCount; i++) {
+          flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.2 + Math.random() * 2.6,
+            speedY: 0.55 + Math.random() * 1.15,
+            drift: Math.random() * Math.PI * 2,
+            alpha: 0.28 + Math.random() * 0.48
           });
         }
       }
@@ -1048,7 +1473,44 @@
             d.x = width + 10;
           }
         }
+
+        if (snowEnabled) {
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.drift += 0.015;
+            f.x += Math.sin(f.drift) * 0.35;
+            f.y += f.speedY;
+
+            ctx.fillStyle = `rgba(240, 244, 240, ${f.alpha})`;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (f.y > height + 10) {
+              f.y = -10;
+              f.x = Math.random() * width;
+            }
+          }
+        }
         requestAnimationFrame(animateRain);
+      }
+
+      // Кнопка паузы/возобновления снегопада
+      const snowToggleBtn = document.getElementById('snowToggleBtn');
+      const windowSnowLayer = document.getElementById('windowSnowLayer');
+      const screenFrostOverlay = document.getElementById('screenFrostOverlay');
+      if (snowToggleBtn) {
+        snowToggleBtn.addEventListener('click', () => {
+          snowEnabled = !snowEnabled;
+          snowToggleBtn.textContent = snowEnabled ? '❄️ Снег: вкл' : '❄️ Снег: пауза';
+          if (windowSnowLayer) {
+            windowSnowLayer.style.opacity = snowEnabled ? '1' : '0';
+            windowSnowLayer.style.transition = 'opacity 0.5s ease';
+          }
+          if (screenFrostOverlay) {
+            screenFrostOverlay.style.opacity = snowEnabled ? '1' : '0.32';
+          }
+        });
       }
 
       window.addEventListener('resize', resize);
@@ -1060,6 +1522,7 @@
      * ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ: ВСПЛЫВАЮЩИЕ ИСКОРКИ И СЕРДЕЧКИ ПРИ НАЖАТИЯХ
      */
     function spawnCozyParticles(x, y, symbols = ['✨', '💛', '🌿', '🤍', '🕯️'], count = 8) {
+      if (!document.body) return;
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
         el.className = 'floating-bit text-base select-none';
@@ -1088,18 +1551,20 @@
     (function initDarlingNames() {
       const names = [
         'Даша 💛',
-        'Дашенька 🌿',
-        'Дашечка 🤍',
         'Дашуля 🌸',
-        'Радость моя ✨',
-        'Солнце ☀️',
         'Солнце ясное 💛',
-        'Солнышко 🕯️',
-        'Солнышко ясное ✨'
+        'Радость моя ✨',
+        'Любимая ❤️',
+        'Моя нежность 🤍',
+        'Счастье моё 🕯️',
+        'Котёнок 🐾',
+        'Моё тепло ☀️'
       ];
-      let idx = 1;
+      let idx = 0;
       const nameEl = document.getElementById('darlingName');
       const tapBtn = document.getElementById('nameTapBtn');
+
+      if (!nameEl || !tapBtn) return;
 
       function changeName() {
         nameEl.classList.add('name-hidden');
@@ -1157,6 +1622,8 @@
       const bubbleEl = document.getElementById('stickerBubble');
       const buttons = document.querySelectorAll('.live-sticker');
 
+      if (!bubbleEl || !buttons.length) return;
+
       buttons.forEach(btn => {
         btn.addEventListener('click', (e) => {
           const type = btn.dataset.sticker;
@@ -1165,7 +1632,7 @@
           void btn.offsetWidth;
           btn.classList.add('sticker-hop');
 
-          const list = stickerQuotes[type];
+          const list = stickerQuotes[type] || stickerQuotes.cat;
           bubbleEl.textContent = list[counts[type] % list.length];
           counts[type]++;
 
@@ -1217,6 +1684,8 @@
       const lblMinutes = document.getElementById('lbl-minutes');
       const lblSeconds = document.getElementById('lbl-seconds');
 
+      if (!elDays || !elHours || !elMinutes || !elSeconds) return;
+
       function pluralRu(n, forms) {
         const mod100 = n % 100;
         const mod10 = n % 10;
@@ -1241,10 +1710,10 @@
         elMinutes.textContent = String(minutes).padStart(2, '0');
         elSeconds.textContent = String(seconds).padStart(2, '0');
 
-        lblDays.textContent = pluralRu(days, ['день', 'дня', 'дней']);
-        lblHours.textContent = pluralRu(hours, ['час', 'часа', 'часов']);
-        lblMinutes.textContent = pluralRu(minutes, ['минута', 'минуты', 'минут']);
-        lblSeconds.textContent = pluralRu(seconds, ['секунда', 'секунды', 'секунд']);
+        if (lblDays) lblDays.textContent = pluralRu(days, ['день', 'дня', 'дней']);
+        if (lblHours) lblHours.textContent = pluralRu(hours, ['час', 'часа', 'часов']);
+        if (lblMinutes) lblMinutes.textContent = pluralRu(minutes, ['минута', 'минуты', 'минут']);
+        if (lblSeconds) lblSeconds.textContent = pluralRu(seconds, ['секунда', 'секунды', 'секунд']);
       }
 
       tabs.forEach(tab => {
@@ -1255,8 +1724,8 @@
           });
           tab.className = 'date-tab active py-2 px-1.5 rounded-xl text-xs font-bold bg-fairyGold text-nightWall shadow-md transition-all';
 
-          headingEl.textContent = dates[currentKey].heading;
-          noteEl.textContent = dates[currentKey].note;
+          if (headingEl) headingEl.textContent = dates[currentKey].heading;
+          if (noteEl) noteEl.textContent = dates[currentKey].note;
           tick();
         });
       });
@@ -1304,6 +1773,8 @@
       const progressEl = document.getElementById('wishProgress');
       const nextBtn = document.getElementById('nextWishBtn');
 
+      if (!bodyEl || !progressEl || !nextBtn) return;
+
       function buildDeck(exclude) {
         deck = [];
         for (let i = 0; i < wishes.length; i++) {
@@ -1342,6 +1813,11 @@
      */
     (function initScrollObserver() {
       const blocks = document.querySelectorAll('.reveal-block');
+      if (!blocks.length) return;
+      if (!('IntersectionObserver' in window)) {
+        blocks.forEach(b => b.classList.add('in-view'));
+        return;
+      }
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -1355,12 +1831,13 @@
     })();
 
     /**
-     * 6. УЮТНЫЙ ВСТРОЕННЫЙ АУДИОПЛЕЕР ДЛЯ ФАЙЛА 'music.m4a'
+     * 6. УЮТНЫЙ ВСТРОЕННЫЙ АУДИОПЛЕЕР ДЛЯ ФАЙЛА 'music.m4a' (С КНОПКОЙ LOOP И ЗАЩИТОЙ ОТ ОШИБОК В ПРЕВЬЮ)
      */
     (function initRoomAudioPlayer() {
       const audio = document.getElementById('roomAudio');
       const playBtn = document.getElementById('musicPlayBtn');
       const playIcon = document.getElementById('musicPlayIcon');
+      const loopBtn = document.getElementById('musicLoopBtn');
       const badgeIcon = document.getElementById('musicBadgeIcon');
       const statusBadge = document.getElementById('musicStatusBadge');
       const seekBar = document.getElementById('musicSeekBar');
@@ -1373,7 +1850,6 @@
       let isSeeking = false;
       let fileMissingOrBlocked = false;
 
-      // Форматирование секунд в вид m:ss
       function formatTime(sec) {
         if (!isFinite(sec) || sec < 0) return '0:00';
         const total = Math.floor(sec);
@@ -1382,92 +1858,134 @@
         return `${mins}:${String(secs).padStart(2, '0')}`;
       }
 
-      // Обновление внешнего вида плеера по текущему состоянию
       function setPlayerUI(state, customHint) {
         if (state === 'playing') {
-          playIcon.textContent = '⏸';
-          playIcon.classList.remove('pl-0.5');
-          badgeIcon.textContent = '🎶';
-          badgeIcon.classList.add('player-playing-pulse');
-          statusBadge.textContent = 'Играет';
-          statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/20 border border-fairyGold/40 text-fairyAmber shrink-0';
-          hintTextEl.textContent = customHint || 'Мелодия звучит тихо и уютно — пусть дождь за окном будет ещё теплее.';
+          if (playIcon) {
+            playIcon.textContent = '⏸';
+            playIcon.classList.remove('pl-0.5');
+          }
+          if (badgeIcon) {
+            badgeIcon.textContent = '🎶';
+            badgeIcon.classList.add('player-playing-pulse');
+          }
+          if (statusBadge) {
+            statusBadge.textContent = 'Играет';
+            statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/20 border border-fairyGold/40 text-fairyAmber shrink-0';
+          }
+          if (hintTextEl) {
+            hintTextEl.textContent = customHint || 'Мелодия звучит тихо и уютно — пусть дождь за окном будет ещё теплее.';
+          }
         } else if (state === 'paused') {
-          playIcon.textContent = '▶';
-          playIcon.classList.add('pl-0.5');
-          badgeIcon.textContent = '🎵';
-          badgeIcon.classList.remove('player-playing-pulse');
-          statusBadge.textContent = 'Пауза';
-          statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-sageMuted shrink-0';
-          hintTextEl.textContent = customHint || 'Мелодия на паузе. Нажми ▶, когда захочешь включить снова.';
+          if (playIcon) {
+            playIcon.textContent = '▶';
+            playIcon.classList.add('pl-0.5');
+          }
+          if (badgeIcon) {
+            badgeIcon.textContent = '🎵';
+            badgeIcon.classList.remove('player-playing-pulse');
+          }
+          if (statusBadge) {
+            statusBadge.textContent = 'Пауза';
+            statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-sageMuted shrink-0';
+          }
+          if (hintTextEl) {
+            hintTextEl.textContent = customHint || 'Мелодия на паузе. Нажми ▶, когда захочешь включить снова.';
+          }
         } else if (state === 'loading') {
-          statusBadge.textContent = 'Загрузка…';
-          statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/15 text-fairyAmber shrink-0';
-          hintTextEl.textContent = customHint || 'Подготавливаем файл music.m4a…';
+          if (statusBadge) {
+            statusBadge.textContent = 'Загрузка…';
+            statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/15 text-fairyAmber shrink-0';
+          }
+          if (hintTextEl) {
+            hintTextEl.textContent = customHint || 'Подготавливаем файл music.m4a…';
+          }
         } else if (state === 'missing') {
-          playIcon.textContent = '▶';
-          playIcon.classList.add('pl-0.5');
-          badgeIcon.textContent = '🌧️';
-          badgeIcon.classList.remove('player-playing-pulse');
-          statusBadge.textContent = 'Нет файла';
-          statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 border border-amber-400/30 text-amber-200 shrink-0';
-          hintTextEl.textContent = customHint || 'Файл music.m4a пока не найден рядом с index.html. Загрузи music.m4a в тот же репозиторий на GitHub, чтобы мелодия заиграла.';
+          if (playIcon) {
+            playIcon.textContent = '▶';
+            playIcon.classList.add('pl-0.5');
+          }
+          if (badgeIcon) {
+            badgeIcon.textContent = '🌧️';
+            badgeIcon.classList.remove('player-playing-pulse');
+          }
+          if (statusBadge) {
+            statusBadge.textContent = 'Нет файла';
+            statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 border border-amber-400/30 text-amber-200 shrink-0';
+          }
+          if (hintTextEl) {
+            hintTextEl.textContent = customHint || 'Файл music.m4a пока не найден в превью (на GitHub он заиграет, когда лежит рядом с index.html).';
+          }
         } else {
-          // Готов к запуску (включая случай блокировки автозапуска браузером)
-          playIcon.textContent = '▶';
-          playIcon.classList.add('pl-0.5');
-          badgeIcon.textContent = '🎵';
-          badgeIcon.classList.remove('player-playing-pulse');
-          statusBadge.textContent = 'Готова';
-          statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/15 text-fairyAmber shrink-0';
-          hintTextEl.textContent = customHint || 'Браузер ждёт твоего нажатия — нажми ▶, чтобы включить мелодию.';
+          if (playIcon) {
+            playIcon.textContent = '▶';
+            playIcon.classList.add('pl-0.5');
+          }
+          if (badgeIcon) {
+            badgeIcon.textContent = '🎵';
+            badgeIcon.classList.remove('player-playing-pulse');
+          }
+          if (statusBadge) {
+            statusBadge.textContent = 'Готова';
+            statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-fairyGold/15 text-fairyAmber shrink-0';
+          }
+          if (hintTextEl) {
+            hintTextEl.textContent = customHint || 'Браузер ждёт твоего нажатия — нажми ▶, чтобы включить мелодию.';
+          }
         }
       }
 
-      // Попытка мягкого запуска при первом касании страницы (если файл уже доступен)
-      function trySoftUnlock() {
-        if (fileMissingOrBlocked || !audio.paused) return;
-        audio.play().then(() => {
-          setPlayerUI('playing');
-        }).catch(() => {
-          // Браузер заблокировал автозапуск без прямого клика по кнопке — оставляем мягкое приглашение нажать ▶
-          setPlayerUI('ready', 'Нажми ▶, чтобы включить мелодию в нашей дождливой комнате.');
+      // Переключение зацикливания (Loop)
+      if (loopBtn) {
+        loopBtn.addEventListener('click', () => {
+          audio.loop = !audio.loop;
+          if (audio.loop) {
+            loopBtn.className = 'w-8 h-8 rounded-full bg-fairyGold/20 border border-fairyGold/40 text-fairyAmber flex items-center justify-center text-xs shrink-0 active:scale-95 transition-all focus:outline-none';
+            loopBtn.title = 'Повтор включён';
+          } else {
+            loopBtn.className = 'w-8 h-8 rounded-full bg-white/5 border border-white/10 text-sageMuted/60 flex items-center justify-center text-xs shrink-0 active:scale-95 transition-all focus:outline-none';
+            loopBtn.title = 'Повтор выключен';
+          }
         });
       }
 
-      // Нажатие на кнопку воспроизведения / паузы
       playBtn.addEventListener('click', (e) => {
-        if (audio.paused) {
-          setPlayerUI('loading', 'Запускаем мелодию для Даши…');
-          audio.play().then(() => {
-            fileMissingOrBlocked = false;
-            setPlayerUI('playing');
-            const rect = playBtn.getBoundingClientRect();
-            spawnCozyParticles(
-              e.clientX || rect.left + rect.width / 2,
-              e.clientY || rect.top + rect.height / 2,
-              ['🎵', '🎶', '💛', '✨'],
-              7
-            );
-          }).catch((err) => {
-            // Проверяем, связан ли отказ с отсутствием/неподдержкой файла или политикой браузера
-            if (audio.error || (err && err.name === 'NotSupportedError')) {
-              fileMissingOrBlocked = true;
-              setPlayerUI('missing');
-            } else {
-              setPlayerUI('ready', 'Нажми ▶ ещё раз, чтобы разрешить воспроизведение мелодии.');
+        try {
+          if (audio.paused) {
+            setPlayerUI('loading', 'Запускаем мелодию для Даши…');
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(() => {
+                fileMissingOrBlocked = false;
+                setPlayerUI('playing');
+                const rect = playBtn.getBoundingClientRect();
+                spawnCozyParticles(
+                  e.clientX || rect.left + rect.width / 2,
+                  e.clientY || rect.top + rect.height / 2,
+                  ['🎵', '🎶', '💛', '✨'],
+                  7
+                );
+              }).catch((err) => {
+                if (audio.error || (err && (err.name === 'NotSupportedError' || err.name === 'NotFoundError'))) {
+                  fileMissingOrBlocked = true;
+                  setPlayerUI('missing');
+                } else {
+                  setPlayerUI('ready', 'Нажми ▶ ещё раз, чтобы разрешить воспроизведение мелодии.');
+                }
+              });
             }
-          });
-        } else {
-          audio.pause();
-          setPlayerUI('paused');
+          } else {
+            audio.pause();
+            setPlayerUI('paused');
+          }
+        } catch (err) {
+          fileMissingOrBlocked = true;
+          setPlayerUI('missing');
         }
       });
 
-      // Метаданные загружены — обновляем длительность
       audio.addEventListener('loadedmetadata', () => {
         fileMissingOrBlocked = false;
-        durationTimeEl.textContent = formatTime(audio.duration);
+        if (durationTimeEl) durationTimeEl.textContent = formatTime(audio.duration);
         if (audio.paused) {
           setPlayerUI('ready', 'Файл music.m4a готов — нажми ▶, чтобы включить музыку.');
         }
@@ -1490,41 +2008,346 @@
         }
       });
 
-      // Ошибка загрузки файла music.m4a (например, ещё не загружен в папку/репозиторий)
       audio.addEventListener('error', () => {
         fileMissingOrBlocked = true;
         setPlayerUI('missing');
       });
 
-      // Обновление шкалы прогресса и текущего времени
       audio.addEventListener('timeupdate', () => {
-        currentTimeEl.textContent = formatTime(audio.currentTime);
-        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+        if (currentTimeEl) currentTimeEl.textContent = formatTime(audio.currentTime);
+        if (seekBar && !isSeeking && isFinite(audio.duration) && audio.duration > 0) {
           seekBar.value = String((audio.currentTime / audio.duration) * 100);
         }
       });
 
-      // Перемотка ползунком
-      seekBar.addEventListener('input', () => {
-        isSeeking = true;
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          const previewSec = (Number(seekBar.value) / 100) * audio.duration;
-          currentTimeEl.textContent = formatTime(previewSec);
+      if (seekBar) {
+        seekBar.addEventListener('input', () => {
+          isSeeking = true;
+          if (currentTimeEl && isFinite(audio.duration) && audio.duration > 0) {
+            const previewSec = (Number(seekBar.value) / 100) * audio.duration;
+            currentTimeEl.textContent = formatTime(previewSec);
+          }
+        });
+
+        seekBar.addEventListener('change', () => {
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+          }
+          isSeeking = false;
+        });
+      }
+    })();
+
+    /**
+     * 7. ИНТЕРАКТИВНАЯ НАСТОЛЬНАЯ ЛАМПА + ДВУХСТОРОННЯЯ СИНХРОНИЗАЦИЯ В РЕАЛЬНОМ ВРЕМЕНИ (FIREBASE RTDB)
+     * Полностью защищена try/catch, чтобы в изолированном превью или без сети всё работало идеально без ошибок.
+     */
+    (function initDeskLampAndRealtimeSync() {
+      const STORAGE_STATE_KEY = 'daria_room_desk_lamp_on';
+      const STORAGE_URL_KEY = 'daria_room_firebase_db_url';
+      const STORAGE_WHO_KEY = 'daria_room_lamp_who';
+
+      const roomWrap = document.getElementById('roomIllustrationWrap');
+      const lampEl = document.getElementById('deskLampInteractive');
+      const shadeEl = document.getElementById('lampShadeFill');
+      const moonRimEl = document.getElementById('lampMoonRim');
+      const pullChainEl = document.getElementById('lampPullChain');
+      const captionBtn = document.getElementById('lampCaptionBtn');
+      const captionDot = document.getElementById('lampCaptionDot');
+      const captionText = document.getElementById('lampCaptionText');
+
+      const syncToggleBtn = document.getElementById('lampSyncToggleBtn');
+      const syncDot = document.getElementById('lampSyncDot');
+      const syncStatusLabel = document.getElementById('lampSyncStatusLabel');
+      const syncPanel = document.getElementById('lampSyncPanel');
+      const whoUpdatedEl = document.getElementById('lampWhoUpdated');
+      const firebaseUrlInput = document.getElementById('firebaseUrlInput');
+      const saveFirebaseUrlBtn = document.getElementById('saveFirebaseUrlBtn');
+      const whoBtns = document.querySelectorAll('.lamp-who-btn');
+
+      if (!roomWrap || !lampEl || !shadeEl) return;
+
+      let lampOn = false;
+      let currentWho = 'Никита';
+      let dbBaseUrl = '';
+      let eventSource = null;
+      let pollTimer = null;
+
+      try {
+        lampOn = localStorage.getItem(STORAGE_STATE_KEY) === '1';
+        currentWho = localStorage.getItem(STORAGE_WHO_KEY) || 'Никита';
+        const savedUrl = localStorage.getItem(STORAGE_URL_KEY) || '';
+        dbBaseUrl = normalizeDbUrl(FIREBASE_DB_URL || savedUrl);
+      } catch (e) {
+        lampOn = false;
+        currentWho = 'Никита';
+        dbBaseUrl = normalizeDbUrl(FIREBASE_DB_URL);
+      }
+
+      function normalizeDbUrl(raw) {
+        if (!raw || typeof raw !== 'string') return '';
+        let cleaned = raw.trim().replace(/\/+$/, '');
+        if (!cleaned) return '';
+        if (!/^https?:\/\//i.test(cleaned)) {
+          cleaned = 'https://' + cleaned;
+        }
+        return cleaned;
+      }
+
+      function formatTimeHHMM(ts) {
+        try {
+          const d = ts ? new Date(ts) : new Date();
+          if (isNaN(d.getTime())) return '';
+          return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function applyLampVisualState(isOn, meta) {
+        if (isOn) {
+          roomWrap.classList.add('lamp-is-on');
+          shadeEl.setAttribute('fill', 'url(#lampShadeLitGrad)');
+          shadeEl.setAttribute('stroke', '#f6c667');
+          if (moonRimEl) moonRimEl.style.opacity = '0';
+          if (captionDot) {
+            captionDot.className = 'w-1.5 h-1.5 rounded-full bg-fairyGold shadow-[0_0_8px_#f6c667] transition-colors';
+          }
+          if (captionText) {
+            captionText.textContent = 'лампа горит — тёплый свет рядом';
+            captionText.className = 'text-fairyAmber/90 transition-colors';
+          }
+        } else {
+          roomWrap.classList.remove('lamp-is-on');
+          shadeEl.setAttribute('fill', '#26332c');
+          shadeEl.setAttribute('stroke', '#3c4d43');
+          if (moonRimEl) moonRimEl.style.opacity = '0.45';
+          if (captionDot) {
+            captionDot.className = 'w-1.5 h-1.5 rounded-full bg-sageMuted/50 transition-colors';
+          }
+          if (captionText) {
+            captionText.textContent = 'нажми на настольную лампу, чтобы зажечь тёплый свет';
+            captionText.className = '';
+          }
+        }
+
+        if (meta && meta.by && whoUpdatedEl) {
+          const timeStr = meta.at ? ` в ${formatTimeHHMM(meta.at)}` : '';
+          const actionStr = isOn ? 'зажёг(ла)' : 'выключил(а)';
+          whoUpdatedEl.textContent = `${meta.by} ${actionStr}${timeStr}`;
+        }
+      }
+
+      function updateWhoButtonsUI() {
+        whoBtns.forEach(btn => {
+          if (btn.dataset.who === currentWho) {
+            btn.className = 'lamp-who-btn py-1.5 px-2.5 rounded-xl bg-fairyGold text-nightWall font-bold text-xs transition-all';
+          } else {
+            btn.className = 'lamp-who-btn py-1.5 px-2.5 rounded-xl bg-black/35 text-sageMuted border border-white/10 font-medium text-xs transition-all';
+          }
+        });
+      }
+
+      function setSyncStatus(mode, labelText) {
+        if (syncStatusLabel) syncStatusLabel.textContent = labelText;
+        if (!syncDot) return;
+        if (mode === 'connected') {
+          syncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]';
+        } else if (mode === 'error') {
+          syncDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        } else {
+          syncDot.className = 'w-1.5 h-1.5 rounded-full bg-sageMuted/40';
+        }
+      }
+
+      function applyRemotePayload(payload) {
+        if (!payload || typeof payload !== 'object') return;
+        if (typeof payload.isOn === 'boolean') {
+          const changed = payload.isOn !== lampOn;
+          lampOn = payload.isOn;
+          try {
+            localStorage.setItem(STORAGE_STATE_KEY, lampOn ? '1' : '0');
+          } catch (e) {}
+          if (changed && pullChainEl) {
+            pullChainEl.classList.remove('chain-swing-anim');
+            void pullChainEl.offsetWidth;
+            pullChainEl.classList.add('chain-swing-anim');
+          }
+          applyLampVisualState(lampOn, { by: payload.by, at: payload.at });
+        }
+      }
+
+      function pushStateToFirebase(isOn) {
+        if (!dbBaseUrl) return;
+        const endpoint = `${dbBaseUrl}/daria_desk_lamp.json`;
+        const payload = {
+          isOn: Boolean(isOn),
+          by: currentWho,
+          at: Date.now()
+        };
+        try {
+          fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+            .then(res => {
+              if (res && res.ok) {
+                setSyncStatus('connected', 'синхронизировано в реальном времени');
+              } else {
+                setSyncStatus('error', 'ошибка доступа к базе');
+              }
+            })
+            .catch(() => {
+              setSyncStatus('error', 'локальный режим (нет связи)');
+            });
+        } catch (e) {
+          setSyncStatus('error', 'локальный режим');
+        }
+      }
+
+      function pullOnceFromFirebase() {
+        if (!dbBaseUrl) return;
+        const endpoint = `${dbBaseUrl}/daria_desk_lamp.json`;
+        try {
+          fetch(endpoint)
+            .then(res => (res && res.ok ? res.json() : null))
+            .then(data => {
+              if (data) {
+                applyRemotePayload(data);
+                setSyncStatus('connected', 'синхронизировано в реальном времени');
+              }
+            })
+            .catch(() => {});
+        } catch (e) {}
+      }
+
+      function startRealtimeSubscription() {
+        if (eventSource) {
+          try { eventSource.close(); } catch (e) {}
+          eventSource = null;
+        }
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+
+        if (!dbBaseUrl) {
+          setSyncStatus('local', 'лампа на двоих · настроить');
+          if (whoUpdatedEl) whoUpdatedEl.textContent = 'локальный режим';
+          return;
+        }
+
+        setSyncStatus('connected', 'подключаем общую лампу…');
+        pullOnceFromFirebase();
+
+        // Попытка подписки через Server-Sent Events (мгновенный отклик Firebase RTDB)
+        try {
+          if (typeof window.EventSource !== 'undefined') {
+            eventSource = new EventSource(`${dbBaseUrl}/daria_desk_lamp.json`);
+            eventSource.addEventListener('put', (ev) => {
+              try {
+                const parsed = JSON.parse(ev.data);
+                if (parsed && parsed.data) {
+                  applyRemotePayload(parsed.data);
+                }
+                setSyncStatus('connected', 'синхронизировано в реальном времени');
+              } catch (e) {}
+            });
+            eventSource.addEventListener('patch', (ev) => {
+              try {
+                const parsed = JSON.parse(ev.data);
+                if (parsed && parsed.data) {
+                  applyRemotePayload(parsed.data);
+                }
+                setSyncStatus('connected', 'синхронизировано в реальном времени');
+              } catch (e) {}
+            });
+            eventSource.onerror = () => {
+              setSyncStatus('connected', 'общая лампа активна');
+            };
+          }
+        } catch (e) {
+          // В изолированном окружении EventSource может быть недоступен — используем мягкий опрос
+        }
+
+        // Резервный мягкий опрос каждые 4 секунды на случай блокировки SSE
+        pollTimer = setInterval(pullOnceFromFirebase, 4000);
+      }
+
+      function handleLampClick(e) {
+        if (pullChainEl) {
+          pullChainEl.classList.remove('chain-swing-anim');
+          void pullChainEl.offsetWidth;
+          pullChainEl.classList.add('chain-swing-anim');
+        }
+
+        lampOn = !lampOn;
+        const nowTs = Date.now();
+        try {
+          localStorage.setItem(STORAGE_STATE_KEY, lampOn ? '1' : '0');
+        } catch (err) {}
+
+        applyLampVisualState(lampOn, { by: currentWho, at: nowTs });
+        pushStateToFirebase(lampOn);
+
+        if (lampOn) {
+          const rect = lampEl.getBoundingClientRect();
+          const cx = (e && e.clientX) ? e.clientX : rect.left + rect.width / 2;
+          const cy = (e && e.clientY) ? e.clientY : rect.top + rect.height / 2;
+          spawnCozyParticles(cx, cy, ['✨', '💛', '🕯️'], 5);
+        }
+      }
+
+      lampEl.addEventListener('click', handleLampClick);
+      lampEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleLampClick(e);
         }
       });
 
-      seekBar.addEventListener('change', () => {
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
-        }
-        isSeeking = false;
+      if (captionBtn) {
+        captionBtn.addEventListener('click', handleLampClick);
+      }
+
+      if (syncToggleBtn && syncPanel) {
+        syncToggleBtn.addEventListener('click', () => {
+          syncPanel.classList.toggle('hidden');
+        });
+      }
+
+      whoBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentWho = btn.dataset.who || 'Никита';
+          try {
+            localStorage.setItem(STORAGE_WHO_KEY, currentWho);
+          } catch (e) {}
+          updateWhoButtonsUI();
+        });
       });
 
-      // Первое касание экрана может мягко разблокировать звук, но не навязывается при ошибке
-      document.addEventListener('pointerdown', function onFirstTouch() {
-        document.removeEventListener('pointerdown', onFirstTouch);
-        trySoftUnlock();
-      }, { passive: true });
+      if (firebaseUrlInput) {
+        firebaseUrlInput.value = dbBaseUrl;
+      }
+
+      if (saveFirebaseUrlBtn && firebaseUrlInput) {
+        saveFirebaseUrlBtn.addEventListener('click', () => {
+          dbBaseUrl = normalizeDbUrl(firebaseUrlInput.value);
+          try {
+            localStorage.setItem(STORAGE_URL_KEY, dbBaseUrl);
+          } catch (e) {}
+          startRealtimeSubscription();
+          if (syncPanel) {
+            syncPanel.classList.add('hidden');
+          }
+        });
+      }
+
+      // Инициализация интерфейса при загрузке
+      updateWhoButtonsUI();
+      applyLampVisualState(lampOn);
+      startRealtimeSubscription();
     })();
   </script>
 </body>
